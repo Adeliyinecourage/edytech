@@ -27,10 +27,30 @@ class SettingsController extends Controller
 
     public function update(Request $request)
     {
-        // validate() returns only the keys that have rules, so nothing outside
-        // the schema can be written.
+        // Validate editable text settings and uploaded branding assets separately.
         $data = $request->validate(SettingsSchema::rules());
+        $uploads = $request->validate([
+            'header_logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'footer_logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'favicon' => ['nullable', 'file', 'mimes:png,ico', 'max:1024'],
+            'footer_signature' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
+        ]);
         $groupOf = SettingsSchema::groupOf();
+
+        foreach ($uploads as $key => $file) {
+            if (! $file) {
+                continue;
+            }
+
+            $oldPath = Setting::get($key);
+            $path = $file->store('branding', 'public');
+            Setting::put($key, $path, 'branding');
+
+            if ($oldPath && $oldPath !== $path) {
+                Storage::disk('public')->delete($oldPath);
+            }
+            $changed[] = $key;
+        }
 
         $changed = [];
         foreach ($data as $key => $value) {
