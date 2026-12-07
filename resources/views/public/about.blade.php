@@ -7,6 +7,9 @@
     $aboutImage = Setting::get('about_image')
         ? asset('storage/'.Setting::get('about_image'))
         : 'https://unsplash.com/photos/K7OUs6y_cm8/download?force=true&w=1400';
+    $aboutStoryImage = Setting::get('about_story_image')
+        ? asset('storage/'.Setting::get('about_story_image'))
+        : 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=85';
     $workshopImage = Setting::get('workshop_image')
         ? asset('storage/'.Setting::get('workshop_image'))
         : 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85';
@@ -45,7 +48,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-600">Our story</p>
             <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">A passion for understanding how technology works.</h2>
-            <img src="{{ $workshopImage }}" alt="Electronics repair workbench and circuit board" class="mt-6 h-40 w-full max-w-xs rounded-2xl object-cover shadow-md" loading="lazy">
+            <img src="{{ $aboutStoryImage }}" alt="Technician working with electronic equipment" class="mt-6 h-56 w-full rounded-2xl object-cover shadow-md" loading="lazy">
         </div>
         <div class="space-y-5 text-base leading-8 text-slate-600">
             <p>{{ Setting::get('about_description') ?: 'EdyTech was built around a simple idea: every device deserves a careful diagnosis, every customer deserves an honest explanation, and every repair should be approached with skill and responsibility.' }}</p>
