@@ -132,11 +132,13 @@
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($teamMembers as $member)
                     <article class="flex h-full flex-col items-center rounded-[2rem] border border-slate-200 bg-white px-6 py-8 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                        @if ($member->photo)
-                            <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->name }}" class="h-52 w-52 max-w-full rounded-[1.6rem] object-cover object-center shadow-[0_14px_30px_rgba(37,99,235,.14)]" loading="lazy">
-                        @else
-                            <div class="flex h-52 w-52 max-w-full items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-blue-100 via-slate-50 to-emerald-100 text-6xl font-bold text-blue-800 shadow-[0_14px_30px_rgba(37,99,235,.12)]">{{ strtoupper(substr($member->name, 0, 1)) }}</div>
-                        @endif
+                        <div class="mb-1 h-52 w-52 flex-none overflow-hidden rounded-[1.6rem] bg-slate-100 shadow-[0_14px_30px_rgba(37,99,235,.14)]">
+                            @if ($member->photo)
+                                <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->name }}" class="block h-full w-full object-cover object-center" loading="lazy">
+                            @else
+                                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-100 via-slate-50 to-emerald-100 text-6xl font-bold text-blue-800">{{ strtoupper(substr($member->name, 0, 1)) }}</div>
+                            @endif
+                        </div>
                         <h3 class="mt-7 text-xl font-extrabold uppercase tracking-tight text-slate-900">{{ $member->name }}</h3>
                         <p class="mt-2 text-base font-medium text-slate-600">{{ $member->position }}</p>
                         @if ($member->experience)
