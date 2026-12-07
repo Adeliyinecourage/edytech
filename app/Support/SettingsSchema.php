@@ -26,6 +26,17 @@ class SettingsSchema
                     'footer_signature' => ['label' => 'Footer signature', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'Optional signature image in PNG, JPG or WebP format, up to 1 MB.'],
                 ],
             ],
+            'about' => [
+                'title' => 'About EdyTech',
+                'fields' => [
+                    'about_heading' => ['label' => 'About heading', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:160']],
+                    'about_description' => ['label' => 'About introduction', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:600']],
+                    'about_story' => ['label' => 'Our story / approach', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:1200']],
+                    'about_image' => ['label' => 'Main About photo', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'A clear photo of the workshop, technician or repair bench. JPG, PNG or WebP, up to 3 MB.'],
+                    'workshop_image' => ['label' => 'Workshop / microsoldering photo', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'A real photo of motherboard-level repair work. JPG, PNG or WebP, up to 3 MB.'],
+                    'training_image' => ['label' => 'Training photo', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'A real photo from a microsoldering training session. JPG, PNG or WebP, up to 3 MB.'],
+                ],
+            ],
             'company' => [
                 'title' => 'Company',
                 'fields' => [
