@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    use App\\Models\\Setting;
+    use App\Models\Setting;
 
     $phone = Setting::get('phone');
     $email = Setting::get('email');
