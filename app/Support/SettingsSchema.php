@@ -17,6 +17,15 @@ class SettingsSchema
     public static function groups(): array
     {
         return [
+            'branding' => [
+                'title' => 'Branding & Identity',
+                'fields' => [
+                    'header_logo' => ['label' => 'Header logo', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'PNG, JPG or WebP. Recommended: transparent PNG, up to 2 MB.'],
+                    'footer_logo' => ['label' => 'Footer logo', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'PNG, JPG or WebP. Recommended: transparent PNG, up to 2 MB.'],
+                    'favicon' => ['label' => 'Favicon', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'PNG or ICO, up to 1 MB. A square image works best.'],
+                    'footer_signature' => ['label' => 'Footer signature', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'Optional signature image in PNG, JPG or WebP format, up to 1 MB.'],
+                ],
+            ],
             'company' => [
                 'title' => 'Company',
                 'fields' => [
@@ -100,7 +109,9 @@ class SettingsSchema
         $rules = [];
         foreach (self::groups() as $group) {
             foreach ($group['fields'] as $key => $field) {
-                $rules[$key] = $field['rules'];
+                if ($field['type'] !== 'file') {
+                    $rules[$key] = $field['rules'];
+                }
             }
         }
 
