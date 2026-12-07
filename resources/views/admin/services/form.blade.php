@@ -3,16 +3,27 @@
 @section('content')
 @php $input = 'mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-normal text-slate-800 outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100'; @endphp
 <div class="mb-6"><a href="{{ route('admin.services.index') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">← Back to services</a><h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900">{{ $service->exists ? 'Edit service' : 'Create a service' }}</h1><p class="mt-1 text-sm text-slate-500">Add the information customers need to understand this repair service.</p></div>
-<form method="POST" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="space-y-5">
+<form method="POST" enctype="multipart/form-data" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="space-y-5">
     @csrf
     @if ($service->exists) @method('PUT') @endif
-    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Service details</h2><p class="mt-1 text-xs text-slate-500">Basic information shown on the website.</p>
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="font-semibold text-slate-900">Service details</h2><p class="mt-1 text-xs text-slate-500">Basic information shown on the website.</p>
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
             <label class="block text-sm font-semibold text-slate-700">Title *<input name="title" value="{{ old('title', $service->title) }}" required class="{{ $input }}"></label>
             <label class="block text-sm font-semibold text-slate-700">Category *<select name="service_category_id" required class="{{ $input }}">@foreach ($categories as $c)<option value="{{ $c->id }}" @selected((int) old('service_category_id', $service->service_category_id) === $c->id)>{{ $c->name }}</option>@endforeach</select></label>
             <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">URL slug <span class="font-normal text-slate-400">(leave blank to generate from the title)</span><input name="slug" value="{{ old('slug', $service->slug) }}" class="{{ $input }}"></label>
             <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">Short description *<textarea name="short_description" rows="2" required class="{{ $input }}">{{ old('short_description', $service->short_description) }}</textarea></label>
         </div>
+    </section>
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="font-semibold text-slate-900">Service image</h2>
+        <p class="mt-1 text-xs text-slate-500">Upload a clear photo that represents this service. JPG, PNG or WebP, maximum 3 MB. Images are optional.</p>
+        @if ($service->main_image)
+            <div class="mt-4"><p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Current image</p><img src="{{ asset('storage/'.$service->main_image) }}" alt="{{ $service->title }}" class="h-48 w-full max-w-md rounded-xl border border-slate-200 object-cover"></div>
+        @endif
+        <label class="mt-4 block text-sm font-semibold text-slate-700">Choose image<input type="file" name="main_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="{{ $input }} file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-blue-700"></label>
+        <p class="mt-2 text-xs text-slate-500">Leaving this empty keeps the current image when editing.</p>
+        @error('main_image')<p class="mt-2 text-sm text-rose-600">{{ $message }}</p>@enderror
     </section>
     <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Repair information</h2><div class="mt-5 grid gap-5">
         @foreach (['description' => 'Detailed description', 'common_problems' => 'Common problems', 'symptoms' => 'Symptoms', 'repair_approach' => 'Repair approach', 'warranty_info' => 'Warranty information'] as $name => $label)
