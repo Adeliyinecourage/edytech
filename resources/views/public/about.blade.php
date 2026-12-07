@@ -115,47 +115,52 @@
     </div>
 </section>
 
-<section class="bg-slate-950 py-16 text-white sm:py-20">
-    <div class="mx-auto max-w-6xl px-4">
-        <div class="max-w-3xl">
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">The people behind the work</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Meet the EdyTech team.</h2>
-            <p class="mt-5 leading-8 text-slate-300">{{ Setting::get('team_intro') ?: 'Our work is powered by people who value technical curiosity, patience and attention to detail. From diagnosis and repair to training and customer care, each role contributes to a better experience.' }}</p>
+<section class="bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4">
+        <div class="mx-auto max-w-3xl text-center">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-600">The people behind the work</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-emerald-900 sm:text-4xl">Meet the EdyTech Team</h2>
+            <p class="mt-5 text-base leading-8 text-slate-600">{{ Setting::get('team_intro') ?: 'Our team brings together practical repair experience, technical curiosity and a commitment to helping customers and learners move forward with confidence.' }}</p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+                <span class="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600">Phone Repair</span>
+                <span class="rounded-full bg-emerald-100 px-5 py-2 text-sm font-medium text-emerald-800">Microsoldering</span>
+                <span class="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-600">Technical Training</span>
+            </div>
         </div>
 
         @if ($teamMembers->isNotEmpty())
-            <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($teamMembers as $member)
-                    <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
+                    <article class="flex h-full flex-col items-center rounded-[2rem] border border-slate-200 bg-white px-6 py-8 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                         @if ($member->photo)
-                            <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->name }}" class="h-14 w-14 rounded-2xl object-cover">
+                            <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->name }}" class="h-52 w-52 max-w-full rounded-[1.6rem] object-cover object-center shadow-[0_14px_30px_rgba(37,99,235,.14)]" loading="lazy">
                         @else
-                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($member->name, 0, 1)) }}</div>
+                            <div class="flex h-52 w-52 max-w-full items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-blue-100 via-slate-50 to-emerald-100 text-6xl font-bold text-blue-800 shadow-[0_14px_30px_rgba(37,99,235,.12)]">{{ strtoupper(substr($member->name, 0, 1)) }}</div>
                         @endif
-                        <h3 class="mt-5 text-lg font-bold">{{ $member->name }}</h3>
-                        <p class="mt-1 text-sm font-semibold text-blue-300">{{ $member->position }}</p>
+                        <h3 class="mt-7 text-xl font-extrabold uppercase tracking-tight text-slate-900">{{ $member->name }}</h3>
+                        <p class="mt-2 text-base font-medium text-slate-600">{{ $member->position }}</p>
                         @if ($member->experience)
-                            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $member->experience }}</p>
+                            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700">{{ $member->experience }}</p>
                         @endif
-                        <p class="mt-3 text-sm leading-6 text-slate-300">{{ $member->bio }}</p>
+                        <p class="mt-4 text-sm leading-6 text-slate-600">{{ $member->bio }}</p>
                     </article>
                 @endforeach
             </div>
         @else
-            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
                     ['Repair & Diagnostics','Device assessment, structured fault-finding and careful repair work.'],
                     ['Motherboard & Microsoldering','Component-level troubleshooting and precision board repair.'],
                     ['Training & Customer Care','Practical learner support and clear communication with customers.'],
                 ] as [$role, $description])
-                    <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
-                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/20 text-xl text-blue-200">✦</div>
-                        <h3 class="mt-4 font-bold">{{ $role }}</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-300">{{ $description }}</p>
+                    <article class="rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-sm">
+                        <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-100 to-emerald-100 text-4xl text-blue-800">✦</div>
+                        <h3 class="mt-6 text-lg font-bold text-slate-900">{{ $role }}</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600">{{ $description }}</p>
                     </article>
                 @endforeach
             </div>
-            <p class="mt-5 text-xs text-slate-400">Add and manage individual staff profiles from Admin → Team Members.</p>
+            <p class="mt-5 text-center text-xs text-slate-500">Add and manage individual staff profiles from Admin → Team Members.</p>
         @endif
     </div>
 </section>
