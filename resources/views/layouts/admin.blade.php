@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ $pageTitle ?? 'Dashboard' }} | {{ \\App\\Models\\Setting::get('company_name', 'EdyTech') }} Admin</title>
+    <title>{{ $pageTitle ?? 'Dashboard' }} | {{ \App\Models\Setting::get('company_name', 'EdyTech') }} Admin</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased" x-data="{ nav: false }">
 @php
     $user = auth()->user();
-    $companyName = \\App\\Models\\Setting::get('company_name', 'EdyTech');
+    $companyName = \App\Models\Setting::get('company_name', 'EdyTech');
     $links = [
         ['label' => 'Overview', 'route' => 'admin.dashboard', 'permission' => null, 'pattern' => 'admin.dashboard', 'icon' => 'overview'],
         ['label' => 'Services', 'route' => 'admin.services.index', 'permission' => 'view services', 'pattern' => 'admin.services.*', 'icon' => 'services'],
