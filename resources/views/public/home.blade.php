@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-@php use App\\Models\\Setting; @endphp
+@php use App\Models\Setting; @endphp
 
 {{-- Hero --}}
 <section class="relative isolate overflow-hidden bg-slate-950 text-white">
