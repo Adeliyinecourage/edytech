@@ -87,41 +87,6 @@
 </section>
 
 
-{{-- About EdyTech --}}
-<section id="about" class="scroll-mt-24 bg-white py-20 sm:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2">
-        <div>
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-600">About EdyTech</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{{ Setting::get('about_heading') ?: 'Precision repairs. Practical knowledge.' }}</h2>
-            <p class="mt-5 text-base leading-8 text-slate-600">{{ Setting::get('about_description') ?: 'EdyTech focuses on professional phone repairs, advanced motherboard-level diagnostics and hands-on microsoldering training.' }}</p>
-            @if (Setting::get('about_story'))
-                <p class="mt-4 whitespace-pre-line text-sm leading-8 text-slate-600">{{ Setting::get('about_story') }}</p>
-            @else
-                <p class="mt-4 text-sm leading-8 text-slate-600">We believe good repair work starts with careful diagnosis, technical skill and honest communication. Our work is centred on helping customers understand their device issues and developing practical repair skills through training.</p>
-            @endif
-            <a href="{{ route('services.index') }}" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900">Discover what we do <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-            <img
-                src="{{ Setting::get('about_image') ? asset('storage/'.Setting::get('about_image')) : 'https://unsplash.com/photos/K7OUs6y_cm8/download?force=true&w=1400' }}"
-                alt="Technician working on a smartphone"
-                class="col-span-2 h-72 w-full rounded-3xl object-cover shadow-lg"
-                loading="lazy">
-            <img
-                src="{{ Setting::get('workshop_image') ? asset('storage/'.Setting::get('workshop_image')) : 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85' }}"
-                alt="Close-up of an electronic circuit board"
-                class="h-40 w-full rounded-2xl object-cover"
-                loading="lazy">
-            <img
-                src="{{ Setting::get('training_image') ? asset('storage/'.Setting::get('training_image')) : 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85' }}"
-                alt="People learning and working together"
-                class="h-40 w-full rounded-2xl object-cover"
-                loading="lazy">
-            <p class="col-span-2 text-xs leading-5 text-slate-400">Sample stock photography. Replace these with EdyTech's own workshop and training photos whenever they are available.</p>
-        </div>
-    </div>
-</section>
-
 {{-- Featured services --}}
 @if ($featuredServices->isNotEmpty())
 <section class="bg-slate-50 py-20 sm:py-24">
