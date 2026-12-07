@@ -117,6 +117,45 @@ class SettingsSchema
         ];
     }
 
+    /**
+     * Safe starter copy for the settings form. Real contact details, social accounts,
+     * staff profiles and uploaded brand assets are intentionally left for the owner.
+     *
+     * @return array<string, string>
+     */
+    public static function defaults(): array
+    {
+        return [
+            'about_heading' => 'Phone repair, motherboard expertise and practical microsoldering training',
+            'about_description' => 'EdyTech is focused on professional smartphone repair, careful diagnostics and advanced motherboard-level work. We believe every repair should begin with understanding the fault and explaining the available options clearly.',
+            'about_story' => 'Our approach combines practical repair experience, structured fault-finding and a commitment to continuous learning. From common smartphone issues to complex board-level faults, we aim to work carefully, communicate honestly and treat every device with respect. We also share technical knowledge through practical, face-to-face microsoldering training.',
+            'about_timeline' => 'Our starting point|A commitment to careful phone repair, clear communication and treating every device with respect.\nGrowing our technical focus|Developing deeper skills in phone diagnostics, motherboard-level troubleshooting and microsoldering.\nSharing knowledge|Extending our work beyond repairs through practical microsoldering training.\nLooking ahead|Continuing to improve our methods, invest in knowledge and deliver a professional customer experience.',
+            'team_intro' => 'Our work is guided by technical curiosity, patience and attention to detail. From diagnosis and repair to training and customer care, each role contributes to a professional experience.',
+            'company_name' => 'EdyTech',
+            'hero_heading' => 'Precision phone repairs. Advanced motherboard solutions.',
+            'hero_description' => 'From everyday smartphone faults to complex motherboard-level issues, EdyTech combines careful diagnostics, skilled repair work and practical technical training.',
+            'hero_primary_cta_text' => 'Book a Repair',
+            'hero_secondary_cta_text' => 'Explore Our Services',
+            'default_seo_title' => 'EdyTech | Smartphone Repair, Microsoldering & Training',
+            'default_seo_description' => 'EdyTech provides smartphone diagnostics and repairs, iPhone motherboard-level services, precision microsoldering and practical face-to-face microsoldering training.',
+            'footer_tagline' => 'Precision. Practical expertise. Better repairs.',
+            'footer_about' => 'EdyTech focuses on smartphone repair, motherboard-level diagnostics and precision microsoldering. We also offer a three-month, face-to-face microsoldering training programme, with the tools and equipment provided.',
+            'footer_services_heading' => 'Repair & Training',
+            'footer_service_1_label' => 'Phone Repairs',
+            'footer_service_2_label' => 'Motherboard & Microsoldering',
+            'footer_service_3_label' => 'Microsoldering Training',
+            'footer_company_heading' => 'Explore EdyTech',
+            'footer_contact_heading' => 'Contact EdyTech',
+            'footer_link_1_label' => 'Home',
+            'footer_link_2_label' => 'About Us',
+            'footer_link_3_label' => 'FAQs',
+            'footer_link_4_label' => 'Contact Us',
+            'footer_copyright_text' => 'EdyTech. All rights reserved.',
+            'whatsapp_default_message' => 'Hello EdyTech, I would like to make an enquiry.',
+            'booking_confirmation_message' => 'Thank you for choosing EdyTech. We have received your repair booking request. Our team will review the details and contact you to discuss the next steps. Please wait for confirmation before visiting the workshop.',
+        ];
+    }
+
     /** @return array<string, array<int,string>> key => validation rules */
     public static function rules(): array
     {
