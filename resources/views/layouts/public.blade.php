@@ -1,5 +1,6 @@
 @php
     use App\Models\Setting;
+
     $company = Setting::get('company_name', 'EdyTech');
     $whatsapp = Setting::whatsappUrl();
     $title = trim(($pageTitle ?? '') ?: Setting::get('default_seo_title', $company));
@@ -21,34 +22,116 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white text-slate-800 antialiased">
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur" x-data="{ open: false }">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <a href="{{ route('home') }}" class="text-xl font-bold tracking-tight text-slate-900">{{ $company }}</a>
+<header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl"
+        x-data="{ open: false }"
+        @keydown.escape.window="open = false">
+    <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 md:px-8">
 
-        <nav class="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="Primary">
-            <a href="{{ route('home') }}" class="hover:text-blue-600">Home</a>
-            <a href="{{ route('services.index') }}" class="hover:text-blue-600">Our Services</a>
-            <a href="{{ route('faqs.index') }}" class="hover:text-blue-600">FAQs</a>
-            <a href="{{ route('contact.create') }}" class="hover:text-blue-600">Contact Us</a>
+        {{-- Brand --}}
+        <a href="{{ route('home') }}" class="group inline-flex min-w-0 items-center gap-3" aria-label="{{ $company }} home">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-blue-700">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 4.5h14M5 4.5v15M5 12h11M5 19.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M16 8.5l3 3.5-3 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="truncate text-xl font-extrabold tracking-tight text-slate-950 sm:text-[22px]">{{ $company }}</span>
+        </a>
+
+        {{-- Desktop navigation --}}
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+            <a href="{{ route('home') }}"
+               @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('home'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('home')])>
+                Home
+            </a>
+            <a href="{{ route('services.index') }}"
+               @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('services.*')])>
+                Our Services
+            </a>
+            <a href="{{ route('faqs.index') }}"
+               @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('faqs.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('faqs.*')])>
+                FAQs
+            </a>
+            <a href="{{ route('contact.create') }}"
+               @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('contact.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('contact.*')])>
+                Contact Us
+            </a>
+
+            <span class="mx-3 h-7 w-px bg-slate-200" aria-hidden="true"></span>
+
             @if ($whatsapp)
-                <a href="{{ $whatsapp }}" target="_blank" rel="noopener" class="rounded-full border border-green-600 px-4 py-1.5 text-green-700 hover:bg-green-50">WhatsApp Us</a>
+                <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer"
+                   class="mr-2 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-green-50 hover:text-green-700">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.82 11.82 0 0012.08 0C5.52 0 .18 5.34.18 11.9c0 2.1.55 4.15 1.6 5.96L.08 24l6.3-1.65a11.9 11.9 0 005.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.09 21.8h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.85 9.85 0 01-1.52-5.26c0-5.46 4.45-9.9 9.92-9.9a9.83 9.83 0 017.01 2.9 9.83 9.83 0 012.9 7.02c0 5.47-4.45 9.92-9.92 9.92zm5.44-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.95 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.53.08-.8.38-.28.3-1.05 1.02-1.05 2.49s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+                    </svg>
+                    WhatsApp
+                </a>
             @endif
-            <a href="{{ route('booking.create') }}" class="rounded-full bg-blue-600 px-4 py-1.5 text-white hover:bg-blue-700">Book a Repair</a>
+
+            <a href="{{ route('booking.create') }}"
+               class="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-blue-600/30 focus:outline-none focus:ring-4 focus:ring-blue-600/20">
+                Book a Repair
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                </svg>
+            </a>
         </nav>
 
-        <button type="button" class="md:hidden rounded p-2 text-slate-700" @click="open = !open" :aria-expanded="open" aria-label="Toggle menu">
-            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        {{-- Mobile menu toggle --}}
+        <button type="button"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/10 lg:hidden"
+                @click="open = !open"
+                :aria-expanded="open.toString()"
+                aria-controls="mobile-navigation"
+                :aria-label="open ? 'Close navigation menu' : 'Open navigation menu'">
+            <svg x-show="!open" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <svg x-show="open" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/>
+            </svg>
         </button>
     </div>
-    <nav x-show="open" x-cloak class="border-t border-slate-200 px-4 py-3 text-sm font-medium md:hidden" aria-label="Mobile">
-        <div class="flex flex-col gap-3">
-            <a href="{{ route('home') }}">Home</a>
-            <a href="{{ route('services.index') }}">Our Services</a>
-            <a href="{{ route('faqs.index') }}">FAQs</a>
-            <a href="{{ route('contact.create') }}">Contact Us</a>
-            <a href="{{ route('booking.create') }}" class="rounded-full bg-blue-600 px-4 py-2 text-center text-white">Book a Repair</a>
-        </div>
-    </nav>
+
+    {{-- Mobile navigation --}}
+    <div id="mobile-navigation" x-show="open" x-cloak x-transition.origin.top
+         @click.outside="open = false"
+         class="border-t border-slate-100 bg-white px-5 pb-5 pt-3 shadow-xl shadow-slate-900/5 lg:hidden">
+        <nav class="mx-auto flex max-w-7xl flex-col gap-1" aria-label="Mobile navigation">
+            <a href="{{ route('home') }}" @click="open = false"
+               @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('home'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('home')])>
+                Home
+            </a>
+            <a href="{{ route('services.index') }}" @click="open = false"
+               @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('services.*')])>
+                Our Services
+            </a>
+            <a href="{{ route('faqs.index') }}" @click="open = false"
+               @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('faqs.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('faqs.*')])>
+                FAQs
+            </a>
+            <a href="{{ route('contact.create') }}" @click="open = false"
+               @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('contact.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('contact.*')])>
+                Contact Us
+            </a>
+
+            @if ($whatsapp)
+                <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" @click="open = false"
+                   class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+                    WhatsApp Us
+                </a>
+            @endif
+
+            <a href="{{ route('booking.create') }}" @click="open = false"
+               class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700">
+                Book a Repair
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                </svg>
+            </a>
+        </nav>
+    </div>
 </header>
 
 <main>
@@ -78,8 +161,8 @@
 </footer>
 
 @if ($whatsapp)
-    <a href="{{ $whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
-       class="fixed bottom-5 right-5 z-50 rounded-full bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-green-700">
+    <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-40 rounded-full bg-green-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-green-700">
         WhatsApp
     </a>
 @endif
