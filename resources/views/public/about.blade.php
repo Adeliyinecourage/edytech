@@ -14,16 +14,20 @@
         ? asset('storage/'.Setting::get('training_image'))
         : 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=85';
 
+    $timelineText = Setting::get('about_timeline') ?: "Our starting point|A commitment to careful phone repair, clear communication and treating every device with respect.\nGrowing our technical focus|Developing deeper skills in phone diagnostics, motherboard-level troubleshooting and microsoldering.\nSharing knowledge|Extending our work beyond repairs by supporting practical microsoldering learning and technical development.\nLooking ahead|Continuing to improve our methods, invest in knowledge and deliver a professional customer experience.";
     $timeline = [];
-    foreach (preg_split('/\\r\\n|\\r|\\n/', (string) Setting::get('about_timeline')) as $line) {
+    foreach (preg_split('/\\r\\n|\\r|\\n/', (string) $timelineText) as $line) {
         $parts = array_map('trim', explode('|', $line, 2));
         if (count($parts) === 2 && $parts[0] !== '' && $parts[1] !== '') $timeline[] = $parts;
     }
 
     $teamProfiles = [];
     foreach (preg_split('/\\r\\n|\\r|\\n/', (string) Setting::get('team_profiles')) as $line) {
-        $parts = array_map('trim', explode('|', $line, 4));
-        if (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[3] !== '') $teamProfiles[] = $parts;
+        $parts = array_map('trim', explode('|', $line, 5));
+        if (count($parts) >= 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[3] !== '') {
+            $parts[4] = $parts[4] ?? '';
+            $teamProfiles[] = $parts;
+        }
     }
 @endphp
 
@@ -128,9 +132,13 @@
 
         @if (count($teamProfiles))
             <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($teamProfiles as [$name, $position, $experience, $bio])
+                @foreach ($teamProfiles as [$name, $position, $experience, $bio, $photo])
                     <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($name, 0, 1)) }}</div>
+                        @if ($photo && filter_var($photo, FILTER_VALIDATE_URL))
+                            <img src="{{ $photo }}" alt="{{ $name }}" class="h-14 w-14 rounded-2xl object-cover">
+                        @else
+                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($name, 0, 1)) }}</div>
+                        @endif
                         <h3 class="mt-5 text-lg font-bold">{{ $name }}</h3>
                         <p class="mt-1 text-sm font-semibold text-blue-300">{{ $position }}</p>
                         @if ($experience !== '')
