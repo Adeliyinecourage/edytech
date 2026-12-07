@@ -45,6 +45,7 @@
         <div>
             <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-600">Our story</p>
             <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">A passion for understanding how technology works.</h2>
+            <img src="{{ $workshopImage }}" alt="Electronics repair workbench and circuit board" class="mt-6 h-40 w-full max-w-xs rounded-2xl object-cover shadow-md" loading="lazy">
         </div>
         <div class="space-y-5 text-base leading-8 text-slate-600">
             <p>{{ Setting::get('about_description') ?: 'EdyTech was built around a simple idea: every device deserves a careful diagnosis, every customer deserves an honest explanation, and every repair should be approached with skill and responsibility.' }}</p>
