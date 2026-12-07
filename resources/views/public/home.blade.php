@@ -102,17 +102,22 @@
             <a href="{{ route('services.index') }}" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900">Discover what we do <span aria-hidden="true">→</span></a>
         </div>
         <div class="grid grid-cols-2 gap-4">
-            @if (Setting::get('about_image'))
-                <img src="{{ asset('storage/'.Setting::get('about_image')) }}" alt="EdyTech repair workshop" class="col-span-2 h-72 w-full rounded-3xl object-cover shadow-lg">
-            @else
-                <div class="col-span-2 flex h-72 items-center justify-center rounded-3xl border-2 border-dashed border-slate-200 bg-slate-50 px-8 text-center text-sm text-slate-500">Upload a real EdyTech workshop or technician photo in Admin → Website Settings → About EdyTech.</div>
-            @endif
-            @if (Setting::get('workshop_image'))
-                <img src="{{ asset('storage/'.Setting::get('workshop_image')) }}" alt="Motherboard-level phone repair at EdyTech" class="h-40 w-full rounded-2xl object-cover">
-            @endif
-            @if (Setting::get('training_image'))
-                <img src="{{ asset('storage/'.Setting::get('training_image')) }}" alt="Microsoldering training at EdyTech" class="h-40 w-full rounded-2xl object-cover">
-            @endif
+            <img
+                src="{{ Setting::get('about_image') ? asset('storage/'.Setting::get('about_image')) : 'https://unsplash.com/photos/K7OUs6y_cm8/download?force=true&w=1400' }}"
+                alt="Technician working on a smartphone"
+                class="col-span-2 h-72 w-full rounded-3xl object-cover shadow-lg"
+                loading="lazy">
+            <img
+                src="{{ Setting::get('workshop_image') ? asset('storage/'.Setting::get('workshop_image')) : 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85' }}"
+                alt="Close-up of an electronic circuit board"
+                class="h-40 w-full rounded-2xl object-cover"
+                loading="lazy">
+            <img
+                src="{{ Setting::get('training_image') ? asset('storage/'.Setting::get('training_image')) : 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85' }}"
+                alt="People learning and working together"
+                class="h-40 w-full rounded-2xl object-cover"
+                loading="lazy">
+            <p class="col-span-2 text-xs leading-5 text-slate-400">Sample stock photography. Replace these with EdyTech's own workshop and training photos whenever they are available.</p>
         </div>
     </div>
 </section>
