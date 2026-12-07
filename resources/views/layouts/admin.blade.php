@@ -16,6 +16,7 @@
         ['label' => 'Services', 'route' => 'admin.services.index', 'permission' => 'view services', 'pattern' => 'admin.services.*', 'icon' => 'services'],
         ['label' => 'FAQs', 'route' => 'admin.faqs.index', 'permission' => 'view faqs', 'pattern' => 'admin.faqs.*', 'icon' => 'faqs'],
         ['label' => 'Bookings', 'route' => 'admin.bookings.index', 'permission' => 'view bookings', 'pattern' => 'admin.bookings.*', 'icon' => 'bookings'],
+        ['label' => 'Training applications', 'route' => 'admin.training-applications.index', 'permission' => 'view training applications', 'pattern' => 'admin.training-applications.*', 'icon' => 'training'],
         ['label' => 'Website settings', 'route' => 'admin.settings.edit', 'permission' => 'manage settings', 'pattern' => 'admin.settings.*', 'icon' => 'settings'],
     ];
 @endphp
@@ -56,6 +57,8 @@
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4V2m6 2V2M9 22v-2m6 2v-2M4 9H2m2 6H2m20-6h-2m2 6h-2M9 9h6v6H9z"/></svg>
                             @elseif ($link['icon'] === 'faqs')
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1.1-1.8 1.3-1.8 3m0 3h.01"/></svg>
+                            @elseif ($link['icon'] === 'training')
+                                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8m-8 4h8"/></svg>
                             @elseif ($link['icon'] === 'bookings')
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h4m-4 3h7"/></svg>
                             @else
