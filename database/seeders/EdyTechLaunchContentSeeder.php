@@ -176,12 +176,12 @@ class EdyTechLaunchContentSeeder extends Seeder
             'Microsoldering Training' => [
                 [
                     'title' => 'Practical Microsoldering Training',
-                    'short' => 'Hands-on learning in microsoldering fundamentals and smartphone board repair techniques.',
-                    'description' => 'EdyTech provides practical microsoldering training for learners interested in developing board-repair skills. Training content, entry requirements, schedule and fees should be confirmed directly before enrolment.',
-                    'problems' => 'For learners who want structured practical exposure to precision soldering and smartphone motherboard repair.',
-                    'symptoms' => 'Suitable for beginners seeking foundations and technicians looking to develop their board-level skills, subject to the course entry requirements.',
-                    'approach' => 'Training may cover safe bench practice, tool familiarity, soldering fundamentals, component handling and guided practical exercises. Confirm the current syllabus with EdyTech.',
-                    'duration' => 'Schedule confirmed by EdyTech',
+                    'short' => 'A three-month, face-to-face microsoldering programme with practical smartphone motherboard repair training.'
+                    'description' => 'EdyTech offers a three-month, face-to-face microsoldering training programme for learners who want to develop practical smartphone motherboard repair skills. Training is conducted in person with guided, hands-on workshop practice. You do not need to bring or purchase tools or equipment for the programme: EdyTech provides the tools and equipment required for training. Apply through the Microsoldering Training Application page to express your interest. The team will follow up with programme details and the next steps.'
+                    'problems' => 'For learners who want structured, practical training in precision soldering and smartphone motherboard repair.'
+                    'symptoms' => 'Suitable for applicants interested in developing hands-on smartphone motherboard repair and microsoldering skills. Applications are reviewed by the EdyTech team.'
+                    'approach' => 'The three-month programme is delivered face-to-face and combines guided instruction with practical workshop sessions. EdyTech provides the tools and equipment required; students do not need to bring their own.'
+                    'duration' => '3 months · Face-to-face training'
                     'featured' => true,
                 ],
             ],
@@ -255,7 +255,16 @@ class EdyTechLaunchContentSeeder extends Seeder
                 ['What should I do if the same problem returns?', 'Contact EdyTech with your repair reference and explain what has happened. The team can review the previous repair and advise on the next step under the applicable terms.'],
             ],
             'Microsoldering Training' => [
-                ['Does EdyTech offer microsoldering training?', 'Yes. EdyTech offers practical microsoldering training. Contact the team for the current course outline, schedule, fees and enrolment requirements.'],
+                ['Does EdyTech offer microsoldering training?',
+                            'How long does the microsoldering training programme last?',
+                            'Is the microsoldering training online or face-to-face?',
+                            'Do I need to bring my own tools or equipment?',
+                            'How do I apply for microsoldering training?', 'Yes. EdyTech offers a three-month, face-to-face microsoldering training programme focused on practical smartphone motherboard repair skills.'],
+                ['How long does the microsoldering training programme last?', 'The microsoldering training programme runs for three months.'],
+                ['Is the microsoldering training online or face-to-face?', 'The programme is conducted face-to-face at the EdyTech training facility, with practical workshop sessions.'],
+                ['Do I need to bring my own tools or equipment?', 'No. EdyTech provides all the tools and equipment required for the training. You do not need to purchase or bring your own tools.'],
+                ['How do I apply for microsoldering training?', 'Visit the Microsoldering Training Application page, complete the application form and submit your details. The EdyTech team will follow up about the next steps.'],
+                ['Do I need previous repair experience to apply?', 'Submit an application with your background and experience. The EdyTech team will review your details and advise you on the programme requirements.']
                 ['Do I need repair experience before joining?', 'Entry requirements depend on the current training programme. Contact EdyTech with your experience level so the team can advise which training option is suitable.'],
                 ['What will I learn during training?', 'Training may cover bench safety, tool familiarity, soldering fundamentals, component handling and guided smartphone board-repair practice. Request the current syllabus before enrolling.'],
                 ['How do I enrol for training?', 'Send an enquiry through the contact page or contact EdyTech directly. The team can provide current dates, fees, availability and enrolment details.'],
