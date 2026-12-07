@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Support\Activity;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -35,8 +36,11 @@ class ServiceController extends Controller
     {
         $data = $this->validated($request);
 
-        // Publishing is its own permission.
         $data['is_published'] = $request->user()->can('publish services') ? $request->boolean('is_published') : false;
+
+        if ($request->hasFile('main_image')) {
+            $data['main_image'] = $request->file('main_image')->store('services', 'public');
+        }
 
         $service = Service::create($data);
         Activity::log('service.created', $service, ['title' => $service->title]);
@@ -60,6 +64,14 @@ class ServiceController extends Controller
             $data['is_published'] = $request->boolean('is_published');
         }
 
+        if ($request->hasFile('main_image')) {
+            $newImage = $request->file('main_image')->store('services', 'public');
+            if ($service->main_image) {
+                Storage::disk('public')->delete($service->main_image);
+            }
+            $data['main_image'] = $newImage;
+        }
+
         $service->update($data);
         Activity::log('service.updated', $service, ['title' => $service->title]);
 
@@ -68,7 +80,6 @@ class ServiceController extends Controller
 
     public function destroy(Service $service)
     {
-        // Soft delete: the record is archived, not erased.
         $service->delete();
         Activity::log('service.archived', $service, ['title' => $service->title]);
 
@@ -90,18 +101,19 @@ class ServiceController extends Controller
             'starting_price' => ['nullable', 'numeric', 'min:0', 'max:99999999'],
             'price_note' => ['nullable', 'string', 'max:190'],
             'warranty_info' => ['nullable', 'string'],
+            'main_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072', 'dimensions:max_width=2400,max_height=2400'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'seo_title' => ['nullable', 'string', 'max:190'],
             'seo_description' => ['nullable', 'string', 'max:320'],
         ]);
+
+        unset($data['main_image']);
 
         $data['slug'] = Str::slug($data['slug'] ?: $data['title']);
         $data['sort_order'] = $data['sort_order'] ?? 0;
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_available'] = $request->boolean('is_available');
 
-        // Slug from a title can collide with another service; the unique rule above
-        // only covers a supplied slug, so check the generated one too.
         $exists = Service::withTrashed()->where('slug', $data['slug'])->when($service, fn ($q) => $q->whereKeyNot($service->id))->exists();
         if ($exists) {
             $data['slug'] .= '-'.Str::lower(Str::random(4));
