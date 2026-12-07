@@ -16,7 +16,7 @@ class SettingsController extends Controller
         $values = [];
         foreach (SettingsSchema::groups() as $group) {
             foreach (array_keys($group['fields']) as $key) {
-                $values[$key] = Setting::get($key);
+                $values[$key] = Setting::get($key, SettingsSchema::defaults()[$key] ?? null);
             }
         }
 
