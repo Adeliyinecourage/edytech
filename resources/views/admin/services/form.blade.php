@@ -11,7 +11,7 @@
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
             <label class="block text-sm font-semibold text-slate-700">Title *<input name="title" value="{{ old('title', $service->title) }}" required class="{{ $input }}"></label>
             <label class="block text-sm font-semibold text-slate-700">Category *<select name="service_category_id" required class="{{ $input }}">@foreach ($categories as $c)<option value="{{ $c->id }}" @selected((int) old('service_category_id', $service->service_category_id) === $c->id)>{{ $c->name }}</option>@endforeach</select></label>
-            <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">URL slug <span class="font-normal text-slate-400">(leave blank to generate from the title)</span><input name="slug" value="{{ old('slug', $service->slug) }}" class="{{ $input }}"></label>
+            <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">URL slug <span class="font-normal text-slate-400">(optional — generated from the title if left blank)</span><input name="slug" value="{{ old('slug', $service->slug) }}" placeholder="iphone-screen-repair" class="{{ $input }}"><span class="mt-1 block text-xs font-normal text-slate-500">Use words or a URL-friendly slug. Spaces and special characters are automatically converted to hyphens.</span></label>
             <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">Short description *<textarea name="short_description" rows="2" required class="{{ $input }}">{{ old('short_description', $service->short_description) }}</textarea></label>
         </div>
     </section>
