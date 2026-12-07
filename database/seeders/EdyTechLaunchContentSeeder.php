@@ -198,9 +198,15 @@ class EdyTechLaunchContentSeeder extends Seeder
 
             foreach ($items as $item) {
                 $title = $item['title'];
-                Service::updateOrCreate(
-                    ['slug' => Str::slug($title)],
-                    [
+                $service = Service::withTrashed()->firstOrNew([
+                    'slug' => Str::slug($title),
+                ]);
+
+                if ($service->trashed()) {
+                    $service->restore();
+                }
+
+                $service->fill([
                         'service_category_id' => $category->id,
                         'title' => $title,
                         'short_description' => $item['short'],
@@ -217,8 +223,7 @@ class EdyTechLaunchContentSeeder extends Seeder
                         'sort_order' => ++$serviceOrder,
                         'seo_title' => $title.' | EdyTech',
                         'seo_description' => $item['short'],
-                    ]
-                );
+                    ])->save();
             }
         }
     }
