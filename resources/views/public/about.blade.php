@@ -21,14 +21,7 @@
         if (count($parts) === 2 && $parts[0] !== '' && $parts[1] !== '') $timeline[] = $parts;
     }
 
-    $teamProfiles = [];
-    foreach (preg_split('/\\r\\n|\\r|\\n/', (string) Setting::get('team_profiles')) as $line) {
-        $parts = array_map('trim', explode('|', $line, 5));
-        if (count($parts) >= 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[3] !== '') {
-            $parts[4] = $parts[4] ?? '';
-            $teamProfiles[] = $parts;
-        }
-    }
+
 @endphp
 
 <section class="relative overflow-hidden bg-slate-950 text-white">
@@ -130,21 +123,21 @@
             <p class="mt-5 leading-8 text-slate-300">{{ Setting::get('team_intro') ?: 'Our work is powered by people who value technical curiosity, patience and attention to detail. From diagnosis and repair to training and customer care, each role contributes to a better experience.' }}</p>
         </div>
 
-        @if (count($teamProfiles))
+        @if ($teamMembers->isNotEmpty())
             <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach ($teamProfiles as [$name, $position, $experience, $bio, $photo])
+                @foreach ($teamMembers as $member)
                     <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
-                        @if ($photo && filter_var($photo, FILTER_VALIDATE_URL))
-                            <img src="{{ $photo }}" alt="{{ $name }}" class="h-14 w-14 rounded-2xl object-cover">
+                        @if ($member->photo)
+                            <img src="{{ asset('storage/'.$member->photo) }}" alt="{{ $member->name }}" class="h-14 w-14 rounded-2xl object-cover">
                         @else
-                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($name, 0, 1)) }}</div>
+                            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($member->name, 0, 1)) }}</div>
                         @endif
-                        <h3 class="mt-5 text-lg font-bold">{{ $name }}</h3>
-                        <p class="mt-1 text-sm font-semibold text-blue-300">{{ $position }}</p>
-                        @if ($experience !== '')
-                            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $experience }}</p>
+                        <h3 class="mt-5 text-lg font-bold">{{ $member->name }}</h3>
+                        <p class="mt-1 text-sm font-semibold text-blue-300">{{ $member->position }}</p>
+                        @if ($member->experience)
+                            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $member->experience }}</p>
                         @endif
-                        <p class="mt-3 text-sm leading-6 text-slate-300">{{ $bio }}</p>
+                        <p class="mt-3 text-sm leading-6 text-slate-300">{{ $member->bio }}</p>
                     </article>
                 @endforeach
             </div>
@@ -162,7 +155,7 @@
                     </article>
                 @endforeach
             </div>
-            <p class="mt-5 text-xs text-slate-400">Individual staff profiles can be added from Admin → Website Settings → About EdyTech.</p>
+            <p class="mt-5 text-xs text-slate-400">Add and manage individual staff profiles from Admin → Team Members.</p>
         @endif
     </div>
 </section>
