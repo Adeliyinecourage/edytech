@@ -23,6 +23,19 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.css">
+    <style>
+        :root {
+            --cc-btn-primary-bg: #2563eb;
+            --cc-btn-primary-hover-bg: #1d4ed8;
+            --cc-btn-primary-color: #ffffff;
+            --cc-btn-primary-border-color: #2563eb;
+            --cc-btn-primary-hover-border-color: #1d4ed8;
+            --cc-modal-border-radius: 1.25rem;
+            --cc-btn-border-radius: 999px;
+            --cc-font-family: inherit;
+        }
+    </style>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl"
@@ -275,7 +288,7 @@
                 <a href="{{ route('legal.show', 'privacy') }}" class="transition hover:text-white">Privacy</a>
                 <a href="{{ route('legal.show', 'terms') }}" class="transition hover:text-white">Terms</a>
                 <a href="{{ route('legal.show', 'cookies') }}" class="transition hover:text-white">Cookie Policy</a>
-                <button type="button" id="open-cookie-preferences" class="font-semibold text-blue-300 transition hover:text-white">Cookie Preferences</button>
+                <button type="button" data-cc="show-preferencesModal" class="font-semibold text-blue-300 transition hover:text-white">Cookie Preferences</button>
             </div>
             <p>Phone Repair <span class="px-1 text-slate-700">·</span> Microsoldering <span class="px-1 text-slate-700">·</span> Training</p>
         </div>
@@ -289,113 +302,96 @@
     </a>
 @endif
 
-<div id="cookie-notice" class="fixed inset-x-4 bottom-4 z-[70] mx-auto hidden max-w-4xl rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-950/20 md:p-6" role="dialog" aria-label="Cookie preferences" aria-live="polite">
-    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div class="max-w-2xl">
-            <p class="font-bold text-slate-900">Your privacy matters</p>
-            <p class="mt-1 text-sm leading-6 text-slate-600">We use essential cookies to keep this website working. With your permission, optional analytics or marketing technologies may also be used. You can change your choice at any time.</p>
-            <a href="{{ route('legal.show', 'cookies') }}" class="mt-2 inline-block text-xs font-semibold text-blue-700 hover:underline">Read our Cookie Policy</a>
-        </div>
-        <div class="flex shrink-0 flex-wrap gap-2">
-            <button type="button" id="cookie-reject" class="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reject optional</button>
-            <button type="button" id="cookie-customise" class="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Customise</button>
-            <button type="button" id="cookie-accept" class="rounded-xl bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Accept all</button>
-        </div>
-    </div>
-</div>
-<div id="cookie-settings" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/60 p-4" role="dialog" aria-modal="true" aria-labelledby="cookie-settings-title">
-    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
-        <h2 id="cookie-settings-title" class="text-xl font-bold text-slate-900">Cookie preferences</h2>
-        <p class="mt-2 text-sm leading-6 text-slate-600">Essential storage is always active because it supports core website functions. Choose whether to allow optional categories.</p>
-        <div class="mt-5 space-y-4">
-            <label class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 p-4">
-                <span><strong class="block text-sm text-slate-900">Essential</strong><span class="mt-1 block text-xs leading-5 text-slate-500">Security, sessions and remembering your consent choice.</span></span>
-                <input type="checkbox" checked disabled class="mt-1 h-4 w-4">
-            </label>
-            <label class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 p-4">
-                <span><strong class="block text-sm text-slate-900">Analytics</strong><span class="mt-1 block text-xs leading-5 text-slate-500">Helps us understand how visitors use the website.</span></span>
-                <input id="cookie-analytics" type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600">
-            </label>
-            <label class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 p-4">
-                <span><strong class="block text-sm text-slate-900">Marketing</strong><span class="mt-1 block text-xs leading-5 text-slate-500">Allows marketing and advertising technologies, if installed.</span></span>
-                <input id="cookie-marketing" type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-blue-600">
-            </label>
-        </div>
-        <div class="mt-6 flex flex-wrap justify-end gap-2">
-            <button type="button" id="cookie-settings-cancel" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700">Cancel</button>
-            <button type="button" id="cookie-save" class="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Save my choices</button>
-        </div>
-    </div>
-</div>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
 <script>
-(function () {
-    const key = 'edytech_cookie_consent_v1';
-    const notice = document.getElementById('cookie-notice');
-    const modal = document.getElementById('cookie-settings');
-    const analytics = document.getElementById('cookie-analytics');
-    const marketing = document.getElementById('cookie-marketing');
-    if (!notice || !modal) return;
-
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
-    const showNotice = () => notice.classList.remove('hidden');
-    const hideNotice = () => notice.classList.add('hidden');
-    const openSettings = () => {
-        const current = readConsent();
-        analytics.checked = !!current.analytics;
-        marketing.checked = !!current.marketing;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    };
-    const closeSettings = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-    };
-    const readConsent = () => {
-        try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
-    };
-    const loadConsentedScripts = (record) => {
-        document.querySelectorAll('script[type="text/plain"][data-consent]').forEach((placeholder) => {
-            const category = placeholder.dataset.consent;
-            if (!record[category] || placeholder.dataset.loaded === 'true') return;
-            const script = document.createElement('script');
-            Array.from(placeholder.attributes).forEach((attribute) => {
-                if (attribute.name.startsWith('data-') && attribute.name !== 'data-consent' && attribute.name !== 'data-loaded') {
-                    script.setAttribute(attribute.name.replace(/^data-/, ''), attribute.value);
+    CookieConsent.run({
+        mode: 'opt-in',
+        revision: 1,
+        cookie: {
+            name: 'edytech_cookie_consent',
+            expiresAfterDays: 180,
+            sameSite: 'Lax',
+            path: '/'
+        },
+        guiOptions: {
+            consentModal: {
+                layout: 'box wide',
+                position: 'bottom left',
+                equalWeightButtons: false,
+                flipButtons: true
+            },
+            preferencesModal: {
+                layout: 'box',
+                position: 'right',
+                equalWeightButtons: false,
+                flipButtons: true
+            }
+        },
+        categories: {
+            necessary: {
+                enabled: true,
+                readOnly: true
+            },
+            analytics: {
+                autoClear: {
+                    cookies: [
+                        { name: /^_ga/ },
+                        { name: '_gid' },
+                        { name: /^_cl/ }
+                    ]
                 }
-            });
-            if (placeholder.dataset.src) script.src = placeholder.dataset.src;
-            else script.textContent = placeholder.textContent;
-            placeholder.dataset.loaded = 'true';
-            placeholder.parentNode.insertBefore(script, placeholder.nextSibling);
-        });
-    };
-    const applyConsent = (consent) => {
-        const record = { essential: true, analytics: !!consent.analytics, marketing: !!consent.marketing, savedAt: new Date().toISOString(), version: 1 };
-        localStorage.setItem(key, JSON.stringify(record));
-        hideNotice();
-        closeSettings();
-        window.edytechCookieConsent = record;
-        loadConsentedScripts(record);
-        document.dispatchEvent(new CustomEvent('edytech:consent-updated', { detail: record }));
-    };
-
-    window.edytechCookieConsent = saved || null;
-    if (!saved) showNotice();
-    else if (saved.version === 1) {
-        loadConsentedScripts(saved);
-        document.dispatchEvent(new CustomEvent('edytech:consent-updated', { detail: saved }));
-    } else showNotice();
-
-    document.getElementById('cookie-accept').addEventListener('click', () => applyConsent({ analytics: true, marketing: true }));
-    document.getElementById('cookie-reject').addEventListener('click', () => applyConsent({ analytics: false, marketing: false }));
-    document.getElementById('cookie-customise').addEventListener('click', openSettings);
-    document.getElementById('cookie-settings-cancel').addEventListener('click', closeSettings);
-    document.getElementById('cookie-save').addEventListener('click', () => applyConsent({ analytics: analytics.checked, marketing: marketing.checked }));
-    document.getElementById('open-cookie-preferences').addEventListener('click', openSettings);
-    modal.addEventListener('click', (event) => { if (event.target === modal) closeSettings(); });
-})();
+            },
+            marketing: {}
+        },
+        language: {
+            default: 'en',
+            translations: {
+                en: {
+                    consentModal: {
+                        title: 'Your privacy matters',
+                        description: 'EdyTech uses essential cookies to keep this website secure and working. With your permission, we may also use optional analytics and marketing cookies to improve our services. You can change your choices at any time. <a href="{{ route('legal.show', 'cookies') }}" class="cc__link">Read our Cookie Policy</a>.',
+                        acceptAllBtn: 'Accept all',
+                        acceptNecessaryBtn: 'Reject optional',
+                        showPreferencesBtn: 'Manage preferences',
+                        footer: '<a href="{{ route('legal.show', 'privacy') }}">Privacy Policy</a> · <a href="{{ route('legal.show', 'terms') }}">Terms &amp; Conditions</a>'
+                    },
+                    preferencesModal: {
+                        title: 'Cookie preferences',
+                        acceptAllBtn: 'Accept all',
+                        acceptNecessaryBtn: 'Reject optional',
+                        savePreferencesBtn: 'Save my choices',
+                        closeIconLabel: 'Close preferences',
+                        serviceCounterLabel: 'Service|Services',
+                        sections: [
+                            {
+                                title: 'How we use cookies',
+                                description: 'Cookies are small files stored on your device. Some are required for the website to function, while optional cookies help us understand website usage or support marketing. Optional categories stay disabled unless you choose to enable them.'
+                            },
+                            {
+                                title: 'Strictly necessary',
+                                description: 'These cookies support essential features such as security, session management and remembering your privacy choices. They cannot be switched off.',
+                                linkedCategory: 'necessary'
+                            },
+                            {
+                                title: 'Analytics',
+                                description: 'Analytics cookies help us understand how visitors use the website so we can improve its performance and content. They are only activated if you give consent.',
+                                linkedCategory: 'analytics'
+                            },
+                            {
+                                title: 'Marketing',
+                                description: 'Marketing cookies may be used by advertising or campaign tools to measure campaigns and provide more relevant communications. They are only activated if you give consent.',
+                                linkedCategory: 'marketing'
+                            },
+                            {
+                                title: 'More information',
+                                description: 'For details about the information we collect and how to contact EdyTech, please read our <a class="cc__link" href="{{ route('legal.show', 'privacy') }}">Privacy Policy</a> and <a class="cc__link" href="{{ route('legal.show', 'cookies') }}">Cookie Policy</a>.'
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    });
 </script>
-
 </body>
 </html>
