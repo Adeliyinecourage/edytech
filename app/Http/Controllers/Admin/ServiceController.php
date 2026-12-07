@@ -88,6 +88,13 @@ class ServiceController extends Controller
 
     private function validated(Request $request, ?Service $service = null): array
     {
+        // Accept a human-readable slug and normalize it before alpha_dash validation.
+        // This avoids rejecting values such as “iPhone Screen Repair” when they can
+        // safely become “iphone-screen-repair”.
+        if ($request->filled('slug')) {
+            $request->merge(['slug' => Str::slug($request->input('slug'))]);
+        }
+
         $data = $request->validate([
             'service_category_id' => ['required', 'exists:service_categories,id'],
             'title' => ['required', 'string', 'max:190'],
