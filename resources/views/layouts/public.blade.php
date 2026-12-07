@@ -15,6 +15,9 @@
     @if ($description)
         <meta name="description" content="{{ $description }}">
     @endif
+    @if (Setting::get('favicon'))
+        <link rel="icon" href="{{ asset('storage/'.Setting::get('favicon')) }}">
+    @endif
     <link rel="canonical" href="{{ url()->current() }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:type" content="website">
@@ -29,13 +32,17 @@
 
         {{-- Brand --}}
         <a href="{{ route('home') }}" class="group inline-flex min-w-0 items-center gap-3" aria-label="{{ $company }} home">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-blue-700">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 4.5h14M5 4.5v15M5 12h11M5 19.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M16 8.5l3 3.5-3 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </span>
-            <span class="truncate text-xl font-extrabold tracking-tight text-slate-950 sm:text-[22px]">{{ $company }}</span>
+            @if (Setting::get('header_logo'))
+                <img src="{{ asset('storage/'.Setting::get('header_logo')) }}" alt="{{ $company }}" class="max-h-12 max-w-52 object-contain">
+            @else
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-blue-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 4.5h14M5 4.5v15M5 12h11M5 19.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M16 8.5l3 3.5-3 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="truncate text-xl font-extrabold tracking-tight text-slate-950 sm:text-[22px]">{{ $company }}</span>
+            @endif
         </a>
 
         {{-- Desktop navigation --}}
@@ -159,14 +166,23 @@
     <div class="mx-auto max-w-7xl px-5 py-14 md:px-8">
         <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div class="lg:col-span-1">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-xl font-extrabold tracking-tight text-white">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-black">E</span>
-                    {{ $company }}
+                <a href="{{ route('home') }}" class="inline-flex items-center">
+                    @if (Setting::get('footer_logo'))
+                        <img src="{{ asset('storage/'.Setting::get('footer_logo')) }}" alt="{{ $company }}" class="max-h-16 max-w-56 object-contain">
+                    @else
+                        <span class="inline-flex items-center gap-3 text-xl font-extrabold tracking-tight text-white">
+                            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-black">E</span>
+                            {{ $company }}
+                        </span>
+                    @endif
                 </a>
                 @if (Setting::get('footer_tagline'))
                     <p class="mt-4 text-sm font-semibold text-blue-300">{{ Setting::get('footer_tagline') }}</p>
                 @endif
                 <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">{{ Setting::get('footer_about', Setting::get('default_seo_description')) }}</p>
+                @if (Setting::get('footer_signature'))
+                    <img src="{{ asset('storage/'.Setting::get('footer_signature')) }}" alt="{{ $company }} signature" class="mt-5 max-h-14 max-w-44 object-contain object-left">
+                @endif
                 <div class="mt-5 flex flex-wrap gap-3 text-sm">
                     @foreach ($socialLinks as $network => $url)
                         @if ($url)
