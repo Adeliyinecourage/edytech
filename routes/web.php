@@ -81,6 +81,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('team-members/{teamMember}', [Admin\TeamMemberController::class, 'update'])->middleware('can:manage team')->name('team-members.update');
         Route::delete('team-members/{teamMember}', [Admin\TeamMemberController::class, 'destroy'])->middleware('can:manage team')->name('team-members.destroy');
 
+        // Legal pages
+        Route::get('legal-pages', [Admin\\LegalPageController::class, 'index'])->middleware('can:manage legal pages')->name('legal-pages.index');
+        Route::get('legal-pages/{page}/edit', [Admin\\LegalPageController::class, 'edit'])->middleware('can:manage legal pages')->name('legal-pages.edit');
+        Route::put('legal-pages/{page}', [Admin\\LegalPageController::class, 'update'])->middleware('can:manage legal pages')->name('legal-pages.update');
+
         // Website settings
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->middleware('can:manage settings')->name('settings.edit');
         Route::put('settings', [Admin\SettingsController::class, 'update'])->middleware('can:manage settings')->name('settings.update');
