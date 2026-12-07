@@ -10,7 +10,7 @@
         <div>
             <div class="inline-flex items-center gap-2 rounded-full border border-blue-200/25 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[.16em] text-blue-100 uppercase">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                Professional device care
+                Phone repair & microsoldering
             </div>
             <h1 class="mt-6 max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
                 {{ Setting::get('hero_heading') ?: 'Expert repairs. Reliable results.' }}
@@ -49,7 +49,7 @@
                 <div class="grid grid-cols-2 gap-3 py-5">
                     <div class="rounded-2xl bg-slate-950/25 p-4">
                         <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-                        <p class="mt-5 text-sm font-semibold text-white">Laptop repairs</p><p class="mt-1 text-xs leading-5 text-slate-300">Hardware and software support</p>
+                        <p class="mt-5 text-sm font-semibold text-white">Microsoldering training</p><p class="mt-1 text-xs leading-5 text-slate-300">Practical, hands-on technical training</p>
                     </div>
                     <div class="rounded-2xl bg-slate-950/25 p-4">
                         <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18.5h4"/></svg>
@@ -61,7 +61,7 @@
                     </div>
                     <div class="rounded-2xl bg-slate-950/25 p-4">
                         <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>
-                        <p class="mt-5 text-sm font-semibold text-white">Technical solutions</p><p class="mt-1 text-xs leading-5 text-slate-300">Support for your technology needs</p>
+                        <p class="mt-5 text-sm font-semibold text-white">Microsoldering</p><p class="mt-1 text-xs leading-5 text-slate-300">Precision motherboard-level repair</p>
                     </div>
                 </div>
                 <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3">
