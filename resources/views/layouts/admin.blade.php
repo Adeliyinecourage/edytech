@@ -16,6 +16,7 @@
         ['label' => 'Services', 'route' => 'admin.services.index', 'permission' => 'view services', 'pattern' => 'admin.services.*', 'icon' => 'services'],
         ['label' => 'FAQs', 'route' => 'admin.faqs.index', 'permission' => 'view faqs', 'pattern' => 'admin.faqs.*', 'icon' => 'faqs'],
         ['label' => 'Bookings', 'route' => 'admin.bookings.index', 'permission' => 'view bookings', 'pattern' => 'admin.bookings.*', 'icon' => 'bookings'],
+        ['label' => 'Team members', 'route' => 'admin.team-members.index', 'permission' => 'manage team', 'pattern' => 'admin.team-members.*', 'icon' => 'team'],
         ['label' => 'Training applications', 'route' => 'admin.training-applications.index', 'permission' => 'view training applications', 'pattern' => 'admin.training-applications.*', 'icon' => 'training'],
         ['label' => 'Website settings', 'route' => 'admin.settings.edit', 'permission' => 'manage settings', 'pattern' => 'admin.settings.*', 'icon' => 'settings'],
     ];
@@ -59,6 +60,8 @@
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1.1-1.8 1.3-1.8 3m0 3h.01"/></svg>
                             @elseif ($link['icon'] === 'training')
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8m-8 4h8"/></svg>
+                            @elseif ($link['icon'] === 'team')
+                                <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                             @elseif ($link['icon'] === 'bookings')
                                 <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h4m-4 3h7"/></svg>
                             @else
