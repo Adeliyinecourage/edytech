@@ -354,13 +354,7 @@
     const readConsent = () => {
         try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
     };
-    const applyConsent = (consent) => {
-        const record = { essential: true, analytics: !!consent.analytics, marketing: !!consent.marketing, savedAt: new Date().toISOString(), version: 1 };
-        localStorage.setItem(key, JSON.stringify(record));
-        hideNotice();
-        closeSettings();
-        window.edytechCookieConsent = record;
-        document.dispatchEvent(new CustomEvent('edytech:consent-updated', { detail: record }));
+    const loadConsentedScripts = (record) => {
         document.querySelectorAll('script[type="text/plain"][data-consent]').forEach((placeholder) => {
             const category = placeholder.dataset.consent;
             if (!record[category] || placeholder.dataset.loaded === 'true') return;
@@ -376,10 +370,20 @@
             placeholder.parentNode.insertBefore(script, placeholder.nextSibling);
         });
     };
+    const applyConsent = (consent) => {
+        const record = { essential: true, analytics: !!consent.analytics, marketing: !!consent.marketing, savedAt: new Date().toISOString(), version: 1 };
+        localStorage.setItem(key, JSON.stringify(record));
+        hideNotice();
+        closeSettings();
+        window.edytechCookieConsent = record;
+        loadConsentedScripts(record);
+        document.dispatchEvent(new CustomEvent('edytech:consent-updated', { detail: record }));
+    };
 
     window.edytechCookieConsent = saved || null;
     if (!saved) showNotice();
     else if (saved.version === 1) {
+        loadConsentedScripts(saved);
         document.dispatchEvent(new CustomEvent('edytech:consent-updated', { detail: saved }));
     } else showNotice();
 
