@@ -17,7 +17,7 @@ Route::get('/services', [Site\ServiceController::class, 'index'])->name('service
 Route::get('/services/{slug}', [Site\ServiceController::class, 'show'])->name('services.show');
 
 Route::get('/faqs', [Site\FaqController::class, 'index'])->name('faqs.index');
-Route::get('/legal/{page}', [Site\\LegalPageController::class, 'show'])->whereIn('page', ['privacy', 'terms', 'cookies'])->name('legal.show');
+Route::get('/legal/{page}', [Site\LegalPageController::class, 'show'])->whereIn('page', ['privacy', 'terms', 'cookies'])->name('legal.show');
 Route::get('/privacy-policy', fn () => redirect()->route('legal.show', 'privacy'));
 Route::get('/terms-and-conditions', fn () => redirect()->route('legal.show', 'terms'));
 Route::get('/cookie-policy', fn () => redirect()->route('legal.show', 'cookies'));
@@ -82,9 +82,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('team-members/{teamMember}', [Admin\TeamMemberController::class, 'destroy'])->middleware('can:manage team')->name('team-members.destroy');
 
         // Legal pages
-        Route::get('legal-pages', [Admin\\LegalPageController::class, 'index'])->middleware('can:manage legal pages')->name('legal-pages.index');
-        Route::get('legal-pages/{page}/edit', [Admin\\LegalPageController::class, 'edit'])->middleware('can:manage legal pages')->name('legal-pages.edit');
-        Route::put('legal-pages/{page}', [Admin\\LegalPageController::class, 'update'])->middleware('can:manage legal pages')->name('legal-pages.update');
+        Route::get('legal-pages', [Admin\LegalPageController::class, 'index'])->middleware('can:manage legal pages')->name('legal-pages.index');
+        Route::get('legal-pages/{page}/edit', [Admin\LegalPageController::class, 'edit'])->middleware('can:manage legal pages')->name('legal-pages.edit');
+        Route::put('legal-pages/{page}', [Admin\LegalPageController::class, 'update'])->middleware('can:manage legal pages')->name('legal-pages.update');
 
         // Website settings
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->middleware('can:manage settings')->name('settings.edit');
