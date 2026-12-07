@@ -59,6 +59,10 @@
                @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('services.*')])>
                 Our Services
             </a>
+            <a href="{{ route('training.apply') }}"
+               @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('training.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('training.*')])>
+                Microsoldering Training
+            </a>
             <a href="{{ route('faqs.index') }}"
                @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('faqs.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('faqs.*')])>
                 FAQs
@@ -121,6 +125,10 @@
             <a href="{{ route('services.index') }}" @click="open = false"
                @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('services.*')])>
                 Our Services
+            </a>
+            <a href="{{ route('training.apply') }}" @click="open = false"
+               @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('training.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('training.*')])>
+                Microsoldering Training
             </a>
             <a href="{{ route('faqs.index') }}" @click="open = false"
                @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('faqs.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('faqs.*')])>
