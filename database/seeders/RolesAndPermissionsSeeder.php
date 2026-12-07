@@ -20,6 +20,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view bookings', 'update bookings', 'assign bookings', 'export bookings',
             'view customers', 'export customers',
             'view contact messages',
+            'view training applications', 'manage training applications',
             'manage settings',
             'view activity logs',
         ],
@@ -36,7 +37,7 @@ class RolesAndPermissionsSeeder extends Seeder
         ],
         'Training Manager' => [
             'access admin',
-            // Course permissions are added with the Training module.
+            'view training applications', 'manage training applications',
         ],
         'Support Staff' => [
             'access admin',
