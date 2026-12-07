@@ -17,6 +17,10 @@ Route::get('/services', [Site\ServiceController::class, 'index'])->name('service
 Route::get('/services/{slug}', [Site\ServiceController::class, 'show'])->name('services.show');
 
 Route::get('/faqs', [Site\FaqController::class, 'index'])->name('faqs.index');
+Route::get('/legal/{page}', [Site\\LegalPageController::class, 'show'])->whereIn('page', ['privacy', 'terms', 'cookies'])->name('legal.show');
+Route::get('/privacy-policy', fn () => redirect()->route('legal.show', 'privacy'));
+Route::get('/terms-and-conditions', fn () => redirect()->route('legal.show', 'terms'));
+Route::get('/cookie-policy', fn () => redirect()->route('legal.show', 'cookies'));
 
 Route::get('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'create'])->name('training.apply');
 Route::post('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'store'])->middleware('throttle:5,1')->name('training.apply.store');
