@@ -1,13 +1,13 @@
 <?php
 
-namespace Database\\Seeders;
+namespace Database\Seeders;
 
-use App\\Models\\Faq;
-use App\\Models\\FaqCategory;
-use App\\Models\\Service;
-use App\\Models\\ServiceCategory;
-use Illuminate\\Database\\Seeder;
-use Illuminate\\Support\\Str;
+use App\Models\Faq;
+use App\Models\FaqCategory;
+use App\Models\Service;
+use App\Models\ServiceCategory;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 /**
  * EdyTech launch content.
