@@ -21,7 +21,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'view customers', 'export customers',
             'view contact messages',
             'view training applications', 'manage training applications',
-            'manage settings', 'manage team',
+            'manage settings', 'manage team', 'manage legal pages',
             'view activity logs',
         ],
         'Content Manager' => [
