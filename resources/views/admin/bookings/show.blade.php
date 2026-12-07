@@ -1,111 +1,33 @@
 @extends('layouts.admin', ['pageTitle' => 'Booking '.$booking->reference])
 
 @section('content')
-@php $input = 'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm'; @endphp
-
-<div class="grid gap-6 lg:grid-cols-3">
-    <div class="space-y-6 lg:col-span-2">
-        <section class="rounded-xl bg-white p-5 shadow-sm">
-            <div class="flex items-start justify-between">
-                <div>
-                    <p class="font-mono text-lg font-semibold">{{ $booking->reference }}</p>
-                    <p class="text-sm text-slate-500">Received {{ $booking->created_at->format('d M Y H:i') }}</p>
-                </div>
-                <span class="rounded-full px-3 py-1 text-xs {{ $booking->status->badgeClasses() }}">{{ $booking->status->label() }}</span>
-            </div>
-
-            <dl class="mt-4 grid gap-4 text-sm sm:grid-cols-2">
-                <div><dt class="text-slate-500">Customer</dt><dd class="font-medium">{{ $booking->customer_name }}</dd></div>
-                <div><dt class="text-slate-500">Phone</dt><dd class="font-medium">{{ $booking->phone }}</dd></div>
-                <div><dt class="text-slate-500">Email</dt><dd class="font-medium">{{ $booking->email ?: 'Not provided' }}</dd></div>
-                <div><dt class="text-slate-500">Prefers contact by</dt><dd class="font-medium">{{ ucfirst($booking->preferred_contact_method) }}</dd></div>
-                <div><dt class="text-slate-500">Device</dt><dd class="font-medium">{{ $booking->device_brand }} {{ $booking->device_model }}</dd></div>
-                <div><dt class="text-slate-500">Service</dt><dd class="font-medium">{{ $booking->service?->title ?? 'Not specified' }}</dd></div>
-                <div><dt class="text-slate-500">Preferred date</dt><dd class="font-medium">{{ $booking->preferred_date?->format('d M Y') ?? 'None' }}</dd></div>
-                <div><dt class="text-slate-500">Linked repair job</dt><dd class="font-medium">{{ $booking->repair_job_ref ?? 'Not yet converted' }}</dd></div>
+@php $input = 'mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100'; @endphp
+<div class="mb-6"><a href="{{ route('admin.bookings.index') }}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">← Back to bookings</a><div class="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Repair request</p><h1 class="mt-1 font-mono text-2xl font-bold tracking-tight text-slate-900">{{ $booking->reference }}</h1><p class="mt-1 text-sm text-slate-500">Received {{ $booking->created_at->format('d M Y, H:i') }}</p></div><span class="inline-flex w-fit rounded-full px-3 py-1.5 text-sm font-semibold {{ $booking->status->badgeClasses() }}">{{ $booking->status->label() }}</span></div></div>
+<div class="grid gap-5 xl:grid-cols-3">
+    <div class="space-y-5 xl:col-span-2">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex items-center justify-between border-b border-slate-100 pb-4"><div><h2 class="font-semibold text-slate-900">Customer & device details</h2><p class="text-xs text-slate-500">Information submitted with this request.</p></div><span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">Customer request</span></div>
+            <dl class="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 text-sm">
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Customer</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->customer_name }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Phone</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->phone }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Email</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->email ?: 'Not provided' }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Preferred contact</dt><dd class="mt-1 font-semibold text-slate-900">{{ ucfirst($booking->preferred_contact_method) }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Device</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->device_brand }} {{ $booking->device_model }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Service</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->service?->title ?? 'Not specified' }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Preferred date</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->preferred_date?->format('d M Y') ?? 'None' }}</dd></div>
+                <div><dt class="text-xs font-medium uppercase tracking-wide text-slate-400">Linked repair job</dt><dd class="mt-1 font-semibold text-slate-900">{{ $booking->repair_job_ref ?? 'Not yet converted' }}</dd></div>
             </dl>
-
-            <div class="mt-4 text-sm">
-                <p class="text-slate-500">Problem described</p>
-                <p class="mt-1 whitespace-pre-line">{{ $booking->problem_description }}</p>
-            </div>
-
-            @if ($booking->customer?->possibleDuplicateOf)
-                <p class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-                    This phone number matches another customer record ({{ $booking->customer->possibleDuplicateOf->name }}) with a different name. Review before treating them as the same person.
-                </p>
-            @endif
+            <div class="mt-6 rounded-xl bg-slate-50 p-4"><p class="text-xs font-semibold uppercase tracking-wide text-slate-400">Problem described</p><p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{{ $booking->problem_description }}</p></div>
+            @if ($booking->customer?->possibleDuplicateOf)<p class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">This phone number matches another customer record ({{ $booking->customer->possibleDuplicateOf->name }}) with a different name. Review before treating them as the same person.</p>@endif
         </section>
-
-        <section class="rounded-xl bg-white p-5 shadow-sm">
-            <h2 class="font-semibold">Internal notes <span class="text-xs font-normal text-slate-500">(never shown to customers)</span></h2>
-            @can('update bookings')
-                <form method="POST" action="{{ route('admin.bookings.notes', $booking) }}" class="mt-3">
-                    @csrf
-                    <textarea name="body" rows="3" required class="{{ $input }}" placeholder="Add a note"></textarea>
-                    <button class="mt-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Add note</button>
-                </form>
-            @endcan
-            <ul class="mt-4 space-y-3 text-sm">
-                @forelse ($booking->notes as $note)
-                    <li class="rounded-lg bg-slate-50 p-3">
-                        <p class="whitespace-pre-line">{{ $note->body }}</p>
-                        <p class="mt-1 text-xs text-slate-500">{{ $note->author?->name ?? 'Unknown' }} &middot; {{ $note->created_at->diffForHumans() }}</p>
-                    </li>
-                @empty
-                    <li class="text-slate-500">No notes yet.</li>
-                @endforelse
-            </ul>
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Internal notes</h2><p class="mt-1 text-xs text-slate-500">Private notes for your team. Customers cannot see these.</p>
+            @can('update bookings')<form method="POST" action="{{ route('admin.bookings.notes', $booking) }}" class="mt-4">@csrf<textarea name="body" rows="3" required class="{{ $input }}" placeholder="Add an internal update..."></textarea><div class="mt-2 flex justify-end"><button class="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">Add note</button></div></form>@endcan
+            <ul class="mt-4 space-y-3">@forelse ($booking->notes as $note)<li class="rounded-xl border border-slate-100 bg-slate-50 p-4"><p class="whitespace-pre-line text-sm text-slate-700">{{ $note->body }}</p><p class="mt-2 text-xs text-slate-500">{{ $note->author?->name ?? 'Unknown' }} · {{ $note->created_at->diffForHumans() }}</p></li>@empty<li class="py-3 text-sm text-slate-500">No internal notes yet.</li>@endforelse</ul>
         </section>
     </div>
-
-    <div class="space-y-6">
-        @can('update bookings')
-            <section class="rounded-xl bg-white p-5 shadow-sm">
-                <h2 class="font-semibold">Update status</h2>
-                <form method="POST" action="{{ route('admin.bookings.status', $booking) }}" class="mt-3 space-y-3">
-                    @csrf
-                    <select name="status" class="{{ $input }}">
-                        @foreach ($statuses as $value => $label)
-                            <option value="{{ $value }}" @selected($booking->status->value === $value)>{{ $label }}</option>
-                        @endforeach
-                    </select>
-                    <input name="note" maxlength="255" placeholder="Optional note for the history" class="{{ $input }}">
-                    <button class="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Save status</button>
-                </form>
-            </section>
-        @endcan
-
-        @can('assign bookings')
-            <section class="rounded-xl bg-white p-5 shadow-sm">
-                <h2 class="font-semibold">Assigned to</h2>
-                <form method="POST" action="{{ route('admin.bookings.assign', $booking) }}" class="mt-3 space-y-3">
-                    @csrf
-                    <select name="assigned_to" class="{{ $input }}">
-                        <option value="">Unassigned</option>
-                        @foreach ($staff as $member)
-                            <option value="{{ $member->id }}" @selected($booking->assigned_to === $member->id)>{{ $member->name }}</option>
-                        @endforeach
-                    </select>
-                    <button class="w-full rounded-lg border border-slate-300 px-4 py-2 text-sm">Save assignment</button>
-                </form>
-            </section>
-        @endcan
-
-        <section class="rounded-xl bg-white p-5 shadow-sm">
-            <h2 class="font-semibold">Status history</h2>
-            <ul class="mt-3 space-y-3 text-sm">
-                @foreach ($booking->history as $h)
-                    <li>
-                        <p>
-                            @if ($h->from_status) {{ \App\Enums\BookingStatus::from($h->from_status)->label() }} &rarr; @endif
-                            <span class="font-medium">{{ \App\Enums\BookingStatus::from($h->to_status)->label() }}</span>
-                        </p>
-                        <p class="text-xs text-slate-500">{{ $h->user?->name ?? 'Website' }} &middot; {{ $h->created_at->diffForHumans() }}@if ($h->note) &middot; {{ $h->note }}@endif</p>
-                    </li>
-                @endforeach
-            </ul>
-        </section>
-    </div>
+    <aside class="space-y-5">
+        @can('update bookings')<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Update status</h2><p class="mt-1 text-xs text-slate-500">Move this request through your workflow.</p><form method="POST" action="{{ route('admin.bookings.status', $booking) }}" class="mt-4 space-y-3">@csrf<select name="status" class="{{ $input }}">@foreach ($statuses as $value => $label)<option value="{{ $value }}" @selected($booking->status->value === $value)>{{ $label }}</option>@endforeach</select><input name="note" maxlength="255" placeholder="Optional history note" class="{{ $input }}"><button class="w-full rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Save status</button></form></section>@endcan
+        @can('assign bookings')<section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Assignment</h2><p class="mt-1 text-xs text-slate-500">Choose the team member handling this request.</p><form method="POST" action="{{ route('admin.bookings.assign', $booking) }}" class="mt-4 space-y-3">@csrf<select name="assigned_to" class="{{ $input }}"><option value="">Unassigned</option>@foreach ($staff as $member)<option value="{{ $member->id }}" @selected($booking->assigned_to === $member->id)>{{ $member->name }}</option>@endforeach</select><button class="w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Save assignment</button></form></section>@endcan
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h2 class="font-semibold text-slate-900">Status history</h2><ol class="mt-4 space-y-4">@foreach ($booking->history as $h)<li class="relative border-l-2 border-slate-100 pb-1 pl-4"><span class="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-blue-500"></span><p class="text-sm font-semibold text-slate-800">@if ($h->from_status) {{ \App\Enums\BookingStatus::from($h->from_status)->label() }} → @endif{{ \App\Enums\BookingStatus::from($h->to_status)->label() }}</p><p class="mt-1 text-xs leading-relaxed text-slate-500">{{ $h->user?->name ?? 'Website' }} · {{ $h->created_at->diffForHumans() }}@if ($h->note) · {{ $h->note }}@endif</p></li>@endforeach</ol></section>
+    </aside>
 </div>
 @endsection
