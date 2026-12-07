@@ -69,6 +69,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('training-applications/{trainingApplication}', [Admin\TrainingApplicationController::class, 'show'])->middleware('can:view training applications')->name('training-applications.show');
         Route::put('training-applications/{trainingApplication}', [Admin\TrainingApplicationController::class, 'update'])->middleware('can:manage training applications')->name('training-applications.update');
 
+        // Team members
+        Route::get('team-members', [Admin\TeamMemberController::class, 'index'])->middleware('can:manage team')->name('team-members.index');
+        Route::get('team-members/create', [Admin\TeamMemberController::class, 'create'])->middleware('can:manage team')->name('team-members.create');
+        Route::post('team-members', [Admin\TeamMemberController::class, 'store'])->middleware('can:manage team')->name('team-members.store');
+        Route::get('team-members/{teamMember}/edit', [Admin\TeamMemberController::class, 'edit'])->middleware('can:manage team')->name('team-members.edit');
+        Route::put('team-members/{teamMember}', [Admin\TeamMemberController::class, 'update'])->middleware('can:manage team')->name('team-members.update');
+        Route::delete('team-members/{teamMember}', [Admin\TeamMemberController::class, 'destroy'])->middleware('can:manage team')->name('team-members.destroy');
+
         // Website settings
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->middleware('can:manage settings')->name('settings.edit');
         Route::put('settings', [Admin\SettingsController::class, 'update'])->middleware('can:manage settings')->name('settings.update');
