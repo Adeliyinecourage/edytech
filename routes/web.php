@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', Site\HomeController::class)->name('home');
+Route::get('/about-us', Site\AboutController::class)->name('about');
 
 Route::get('/services', [Site\ServiceController::class, 'index'])->name('services.index');
 Route::get('/services/{slug}', [Site\ServiceController::class, 'show'])->name('services.show');
