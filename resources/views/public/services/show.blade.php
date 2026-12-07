@@ -17,10 +17,10 @@
             <p class="mt-4 text-lg leading-7 text-slate-600">{{ $service->short_description }}</p>
             <dl class="mt-7 grid gap-4 rounded-2xl bg-slate-50 p-5 text-sm sm:grid-cols-2">
                 @if ($service->estimated_duration)
-                    <div><dt class="font-semibold text-slate-900">Estimated time</dt><dd class="mt-1 text-slate-600">{{ $service->estimated_duration }}</dd></div>
+                    <div><dt class="font-semibold text-slate-900">{{ $service->slug === 'practical-microsoldering-training' ? 'Programme duration' : 'Estimated time' }}</dt><dd class="mt-1 text-slate-600">{{ $service->estimated_duration }}</dd></div>
                 @endif
                 <div>
-                    <dt class="font-semibold text-slate-900">Price</dt>
+                    <dt class="font-semibold text-slate-900">{{ $service->slug === 'practical-microsoldering-training' ? 'Programme fees' : 'Price' }}</dt>
                     <dd class="mt-1 text-slate-600">
                         @if ($service->slug === 'practical-microsoldering-training')
                             Training programme
