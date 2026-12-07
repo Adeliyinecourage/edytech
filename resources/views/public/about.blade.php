@@ -13,6 +13,18 @@
     $trainingImage = Setting::get('training_image')
         ? asset('storage/'.Setting::get('training_image'))
         : 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1100&q=85';
+
+    $timeline = [];
+    foreach (preg_split('/\\r\\n|\\r|\\n/', (string) Setting::get('about_timeline')) as $line) {
+        $parts = array_map('trim', explode('|', $line, 2));
+        if (count($parts) === 2 && $parts[0] !== '' && $parts[1] !== '') $timeline[] = $parts;
+    }
+
+    $teamProfiles = [];
+    foreach (preg_split('/\\r\\n|\\r|\\n/', (string) Setting::get('team_profiles')) as $line) {
+        $parts = array_map('trim', explode('|', $line, 4));
+        if (count($parts) === 4 && $parts[0] !== '' && $parts[1] !== '' && $parts[3] !== '') $teamProfiles[] = $parts;
+    }
 @endphp
 
 <section class="relative overflow-hidden bg-slate-950 text-white">
@@ -45,6 +57,27 @@
         </div>
     </div>
 </section>
+
+@if (count($timeline))
+<section class="bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl px-4">
+        <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-600">Our journey</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">The story behind EdyTech.</h2>
+            <p class="mt-4 leading-7 text-slate-600">A look at the key stages that have shaped our work and direction.</p>
+        </div>
+        <div class="mt-10 space-y-6 border-l-2 border-blue-200 pl-6 sm:pl-8">
+            @foreach ($timeline as [$stage, $milestone])
+                <article class="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <span class="absolute -left-[2.15rem] top-7 h-4 w-4 rounded-full border-4 border-white bg-blue-600 shadow sm:-left-[2.65rem]"></span>
+                    <h3 class="text-lg font-bold text-slate-900">{{ $stage }}</h3>
+                    <p class="mt-2 leading-7 text-slate-600">{{ $milestone }}</p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <section class="bg-slate-50 py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4">
@@ -86,30 +119,43 @@
 </section>
 
 <section class="bg-slate-950 py-16 text-white sm:py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2">
-        <div>
-            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">People make the difference</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">A team committed to doing the work properly.</h2>
-            <p class="mt-5 leading-8 text-slate-300">Behind every repair and training session is a combination of technical curiosity, patience and attention to detail. Our team approach brings together the key parts of the customer journey — understanding the issue, carrying out the technical work and keeping customers informed.</p>
-            <p class="mt-4 leading-8 text-slate-300">We believe a strong repair team never stops learning. Sharing knowledge, reviewing difficult faults and improving practical skills are part of building a dependable technical culture.</p>
+    <div class="mx-auto max-w-6xl px-4">
+        <div class="max-w-3xl">
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-300">The people behind the work</p>
+            <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Meet the EdyTech team.</h2>
+            <p class="mt-5 leading-8 text-slate-300">{{ Setting::get('team_intro') ?: 'Our work is powered by people who value technical curiosity, patience and attention to detail. From diagnosis and repair to training and customer care, each role contributes to a better experience.' }}</p>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2">
-            <div class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
-                <div class="text-2xl">⌕</div>
-                <h3 class="mt-4 font-bold">Repair technicians</h3>
-                <p class="mt-2 text-sm leading-6 text-slate-300">Focused on device assessment, fault-finding, repair quality and careful handling.</p>
+
+        @if (count($teamProfiles))
+            <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($teamProfiles as [$name, $position, $experience, $bio])
+                    <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/20 text-xl font-bold text-blue-200">{{ strtoupper(substr($name, 0, 1)) }}</div>
+                        <h3 class="mt-5 text-lg font-bold">{{ $name }}</h3>
+                        <p class="mt-1 text-sm font-semibold text-blue-300">{{ $position }}</p>
+                        @if ($experience !== '')
+                            <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ $experience }}</p>
+                        @endif
+                        <p class="mt-3 text-sm leading-6 text-slate-300">{{ $bio }}</p>
+                    </article>
+                @endforeach
             </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
-                <div class="text-2xl">⌁</div>
-                <h3 class="mt-4 font-bold">Training & mentorship</h3>
-                <p class="mt-2 text-sm leading-6 text-slate-300">Supporting practical learning, workshop discipline and the development of repair skills.</p>
+        @else
+            <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ([
+                    ['Repair & Diagnostics','Device assessment, structured fault-finding and careful repair work.'],
+                    ['Motherboard & Microsoldering','Component-level troubleshooting and precision board repair.'],
+                    ['Training & Customer Care','Practical learner support and clear communication with customers.'],
+                ] as [$role, $description])
+                    <article class="rounded-2xl border border-white/10 bg-white/[.06] p-6">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/20 text-xl text-blue-200">✦</div>
+                        <h3 class="mt-4 font-bold">{{ $role }}</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-300">{{ $description }}</p>
+                    </article>
+                @endforeach
             </div>
-            <div class="rounded-2xl border border-white/10 bg-white/[.06] p-6 sm:col-span-2">
-                <div class="text-2xl">✦</div>
-                <h3 class="mt-4 font-bold">Customer support</h3>
-                <p class="mt-2 text-sm leading-6 text-slate-300">Helping customers understand the process, receive updates and know the next steps.</p>
-            </div>
-        </div>
+            <p class="mt-5 text-xs text-slate-400">Individual staff profiles can be added from Admin → Website Settings → About EdyTech.</p>
+        @endif
     </div>
 </section>
 
