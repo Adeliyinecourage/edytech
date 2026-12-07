@@ -22,10 +22,12 @@
                 <div>
                     <dt class="font-semibold text-slate-900">Price</dt>
                     <dd class="mt-1 text-slate-600">
-                        @if ($service->starting_price !== null)
+                        @if ($service->slug === 'practical-microsoldering-training')
+                            Training programme
+                        @elseif ($service->starting_price !== null)
                             From {{ number_format($service->starting_price, 2) }}
                         @else
-                            Quotation after diagnosis
+                            Quotation after assessment
                         @endif
                         @if ($service->price_note)<span class="block text-slate-500">{{ $service->price_note }}</span>@endif
                     </dd>
@@ -57,7 +59,9 @@
     @endforeach
 
     <div class="mt-10">
-        @if ($service->is_available)
+        @if ($service->slug === 'practical-microsoldering-training')
+            <a href="{{ route('training.apply') }}" class="inline-block rounded-full bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700">Apply for Training</a>
+        @elseif ($service->is_available)
             <a href="{{ route('booking.create', ['service' => $service->id]) }}" class="inline-block rounded-full bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700">Book this repair</a>
         @else
             <p class="rounded-lg bg-amber-50 p-4 text-sm text-amber-800">This service is not currently available. <a href="{{ route('contact.create') }}" class="underline">Contact us</a> to ask about it.</p>
