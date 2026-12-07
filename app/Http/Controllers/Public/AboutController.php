@@ -1,8 +1,8 @@
 <?php
 
-namespace App\\Http\\Controllers\\Public;
+namespace App\Http\Controllers\Public;
 
-use App\\Http\\Controllers\\Controller;
+use App\Http\Controllers\Controller;
 
 class AboutController extends Controller
 {
