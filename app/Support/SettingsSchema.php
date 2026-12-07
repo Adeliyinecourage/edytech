@@ -65,6 +65,7 @@ class SettingsSchema
             'homepage' => [
                 'title' => 'Homepage hero',
                 'fields' => [
+                    'homepage_hero_image' => ['label' => 'Homepage hero image', 'type' => 'file', 'rules' => ['nullable'], 'help' => 'This image is used only in the homepage hero. Recommended landscape photo, JPG, PNG or WebP, up to 5 MB.'],
                     'hero_heading' => ['label' => 'Heading', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:160']],
                     'hero_description' => ['label' => 'Description', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:400']],
                     'hero_primary_cta_text' => ['label' => 'Primary button text', 'type' => 'text', 'rules' => ['nullable', 'string', 'max:40']],
