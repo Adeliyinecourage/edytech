@@ -48,7 +48,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3 py-5">
                     <div class="rounded-2xl bg-slate-950/25 p-4">
-                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 3h6m-3 0v5m-4 0h8l2 3-2 3H8l-2-3 2-3Z"/><path d="M12 14v3m-4 4h8m-7-4h6l1 4H8l1-4Z"/></svg>
                         <p class="mt-5 text-sm font-semibold text-white">Microsoldering training</p><p class="mt-1 text-xs leading-5 text-slate-300">Practical, hands-on technical training</p>
                     </div>
                     <div class="rounded-2xl bg-slate-950/25 p-4">
@@ -56,11 +56,11 @@
                         <p class="mt-5 text-sm font-semibold text-white">Phone repairs</p><p class="mt-1 text-xs leading-5 text-slate-300">Diagnosis and device restoration</p>
                     </div>
                     <div class="rounded-2xl bg-slate-950/25 p-4">
-                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16v13H4zM8 7V4h8v3m-8 6h8"/></svg>
+                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3M9 9h6v6H9z"/></svg>
                         <p class="mt-5 text-sm font-semibold text-white">Board-level work</p><p class="mt-1 text-xs leading-5 text-slate-300">Advanced diagnostics and repair</p>
                     </div>
                     <div class="rounded-2xl bg-slate-950/25 p-4">
-                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg>
+                        <svg class="h-7 w-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h3v3H7zm7 5h3v3h-3zM10 9h4m-2 0v4m-2 3h2"/></svg>
                         <p class="mt-5 text-sm font-semibold text-white">Microsoldering</p><p class="mt-1 text-xs leading-5 text-slate-300">Precision motherboard-level repair</p>
                     </div>
                 </div>
@@ -80,9 +80,9 @@
 {{-- Trust highlights --}}
 <section class="border-b border-slate-100 bg-white">
     <div class="mx-auto grid max-w-6xl gap-5 px-4 py-7 sm:grid-cols-3">
-        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span><div><p class="text-sm font-semibold text-slate-900">Careful diagnostics</p><p class="text-xs text-slate-500">Understand the issue before repair</p></div></div>
-        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span><div><p class="text-sm font-semibold text-slate-900">A range of solutions</p><p class="text-xs text-slate-500">Support across devices and technology</p></div></div>
-        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H7l-3 3z"/><path d="M8 9h8m-8 4h5"/></svg></span><div><p class="text-sm font-semibold text-slate-900">Helpful communication</p><p class="text-xs text-slate-500">Know what's happening with your repair</p></div></div>
+        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8zM2 9h2m-2 6h2m16-6h2m-2 6h2M9 2v2m6-2v2m-6 16v2m6-2v2"/></svg></span><div><p class="text-sm font-semibold text-slate-900">Careful diagnostics</p><p class="text-xs text-slate-500">Understand the issue before repair</p></div></div>
+        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 18 18 4m-9 0h9v9"/><path d="M5 5h4M5 5v4m14 10h-4m4 0v-4"/></svg></span><div><p class="text-sm font-semibold text-slate-900">A range of solutions</p><p class="text-xs text-slate-500">Support across devices and technology</p></div></div>
+        <div class="flex items-center gap-3"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-2v-7h4M3 12v5a2 2 0 0 0 2 2h2v-7H3Z"/><path d="M12 21h3"/></svg></span><div><p class="text-sm font-semibold text-slate-900">Helpful communication</p><p class="text-xs text-slate-500">Know what's happening with your repair</p></div></div>
     </div>
 </section>
 
