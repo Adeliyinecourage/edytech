@@ -21,13 +21,14 @@ class RolesAndPermissionsSeeder extends Seeder
             'view customers', 'export customers',
             'view contact messages',
             'view training applications', 'manage training applications',
-            'manage settings',
+            'manage settings', 'manage team',
             'view activity logs',
         ],
         'Content Manager' => [
             'access admin',
             'view services', 'create services', 'edit services', 'publish services',
             'view faqs', 'create faqs', 'edit faqs', 'publish faqs',
+            'manage team',
         ],
         'Repair Manager' => [
             'access admin',
