@@ -33,7 +33,7 @@
         {{-- Brand --}}
         <a href="{{ route('home') }}" class="group inline-flex min-w-0 items-center gap-3" aria-label="{{ $company }} home">
             @if (Setting::get('header_logo'))
-                <img src="{{ asset('storage/'.Setting::get('header_logo')) }}" alt="{{ $company }}" class="max-h-12 max-w-52 object-contain">
+                <img src="{{ asset('storage/'.Setting::get('header_logo')) }}" alt="{{ $company }}" class="block h-10 w-36 shrink-0 object-contain object-left">
             @else
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/20 transition duration-200 group-hover:-translate-y-0.5 group-hover:bg-blue-700">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -168,7 +168,7 @@
             <div class="lg:col-span-1">
                 <a href="{{ route('home') }}" class="inline-flex items-center">
                     @if (Setting::get('footer_logo'))
-                        <img src="{{ asset('storage/'.Setting::get('footer_logo')) }}" alt="{{ $company }}" class="max-h-16 max-w-56 object-contain">
+                        <img src="{{ asset('storage/'.Setting::get('footer_logo')) }}" alt="{{ $company }}" class="block h-12 w-40 object-contain object-left">
                     @else
                         <span class="inline-flex items-center gap-3 text-xl font-extrabold tracking-tight text-white">
                             <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-black">E</span>
@@ -181,7 +181,7 @@
                 @endif
                 <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">{{ Setting::get('footer_about', Setting::get('default_seo_description')) }}</p>
                 @if (Setting::get('footer_signature'))
-                    <img src="{{ asset('storage/'.Setting::get('footer_signature')) }}" alt="{{ $company }} signature" class="mt-5 max-h-14 max-w-44 object-contain object-left">
+                    <img src="{{ asset('storage/'.Setting::get('footer_signature')) }}" alt="{{ $company }} signature" class="mt-5 block h-8 w-36 object-contain object-left">
                 @endif
                 <div class="mt-5 flex flex-wrap gap-3 text-sm">
                     @foreach ($socialLinks as $network => $url)
