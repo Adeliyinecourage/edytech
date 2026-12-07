@@ -51,6 +51,10 @@
                @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('home'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('home')])>
                 Home
             </a>
+            <a href="{{ route('home') }}#about"
+               class="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-700">
+                About Us
+            </a>
             <a href="{{ route('services.index') }}"
                @class(['rounded-full px-4 py-2.5 text-sm font-semibold transition-colors', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-600 hover:bg-slate-50 hover:text-blue-700' => !request()->routeIs('services.*')])>
                 Our Services
@@ -109,6 +113,10 @@
             <a href="{{ route('home') }}" @click="open = false"
                @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('home'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('home')])>
                 Home
+            </a>
+            <a href="{{ route('home') }}#about" @click="open = false"
+               class="rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+                About Us
             </a>
             <a href="{{ route('services.index') }}" @click="open = false"
                @class(['rounded-xl px-4 py-3 text-sm font-semibold transition', 'bg-blue-50 text-blue-700' => request()->routeIs('services.*'), 'text-slate-700 hover:bg-slate-50' => !request()->routeIs('services.*')])>
