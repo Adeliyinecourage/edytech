@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    use App\\Models\\Setting;
+    use App\Models\Setting;
     $company = Setting::get('company_name', 'EdyTech');
     $aboutImage = Setting::get('about_image')
         ? asset('storage/'.Setting::get('about_image'))
