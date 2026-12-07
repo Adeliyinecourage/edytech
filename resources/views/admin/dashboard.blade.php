@@ -2,7 +2,7 @@
 
 @section('content')
 @php
-    use App\\Enums\\BookingStatus;
+    use App\Enums\BookingStatus;
     $statStyles = [
         'Total bookings' => ['bg' => 'bg-blue-50', 'text' => 'text-blue-700', 'icon' => 'bookings', 'note' => 'All repair requests received'],
         'New bookings' => ['bg' => 'bg-amber-50', 'text' => 'text-amber-700', 'icon' => 'new', 'note' => 'Awaiting first review'],
