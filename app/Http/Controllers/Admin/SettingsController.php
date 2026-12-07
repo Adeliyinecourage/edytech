@@ -7,6 +7,7 @@ use App\Models\Setting;
 use App\Support\Activity;
 use App\Support\SettingsSchema;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
@@ -36,6 +37,7 @@ class SettingsController extends Controller
             'footer_signature' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ]);
         $groupOf = SettingsSchema::groupOf();
+        $changed = [];
 
         foreach ($uploads as $key => $file) {
             if (! $file) {
@@ -52,7 +54,6 @@ class SettingsController extends Controller
             $changed[] = $key;
         }
 
-        $changed = [];
         foreach ($data as $key => $value) {
             $value = trim((string) $value);
 
