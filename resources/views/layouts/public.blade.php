@@ -178,14 +178,23 @@
 
             <div>
                 <h2 class="text-sm font-bold uppercase tracking-wider text-white">{{ Setting::get('footer_services_heading', 'Our Services') }}</h2>
+                @php
+                    $footerServices = [];
+                    for ($i = 1; $i <= 3; $i++) {
+                        $label = Setting::get("footer_service_{$i}_label");
+                        $url = Setting::get("footer_service_{$i}_url");
+                        if ($label && $url) {
+                            $footerServices[] = ['label' => $label, 'url' => $url];
+                        }
+                    }
+                @endphp
                 <ul class="mt-5 space-y-3 text-sm">
-                    @php $footerServices = []; for ($i = 1; $i <= 3; $i++) { $label = Setting::get(\"footer_service_{$i}_label\"); $url = Setting::get(\"footer_service_{$i}_url\"); if ($label && $url) { $footerServices[] = ['label' => $label, 'url' => $url]; } } @endphp
                     @forelse ($footerServices as $link)
-                        <li><a href=\"{{ $link['url'] }}\" class=\"transition hover:text-white\">{{ $link['label'] }}</a></li>
+                        <li><a href="{{ $link['url'] }}" class="transition hover:text-white">{{ $link['label'] }}</a></li>
                     @empty
-                        <li><a href=\"{{ route('services.index') }}\" class=\"transition hover:text-white\">Phone Repair</a></li>
-                        <li><a href=\"{{ route('services.index') }}\" class=\"transition hover:text-white\">Microsoldering</a></li>
-                        <li><a href=\"{{ route('services.index') }}\" class=\"transition hover:text-white\">Microsoldering Training</a></li>
+                        <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Phone Repair</a></li>
+                        <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Microsoldering</a></li>
+                        <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Microsoldering Training</a></li>
                     @endforelse
                 </ul>
             </div>
