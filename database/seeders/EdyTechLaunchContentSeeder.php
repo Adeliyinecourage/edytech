@@ -216,7 +216,7 @@ class EdyTechLaunchContentSeeder extends Seeder
                         'repair_approach' => $item['approach'],
                         'estimated_duration' => $item['duration'],
                         'starting_price' => null,
-                        'price_note' => 'Contact EdyTech for an assessment and current quote.',
+                        'price_note' => $title === 'Practical Microsoldering Training' ? 'Contact EdyTech for programme fees and upcoming intake details.' : 'Contact EdyTech for an assessment and current quote.',
                         'is_featured' => $item['featured'],
                         'is_published' => true,
                         'is_available' => true,
