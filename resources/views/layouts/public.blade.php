@@ -138,26 +138,96 @@
     @yield('content')
 </main>
 
-<footer class="mt-20 bg-slate-900 text-slate-300">
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
-        <div>
-            <p class="text-lg font-semibold text-white">{{ $company }}</p>
-            <p class="mt-2 text-sm">{{ Setting::get('default_seo_description') }}</p>
-        </div>
-        <div class="text-sm">
-            <p class="font-semibold text-white">Contact</p>
-            <ul class="mt-2 space-y-1">
-                @if ($v = Setting::get('phone')) <li>{{ $v }}</li> @endif
-                @if ($v = Setting::get('email')) <li>{{ $v }}</li> @endif
-                @if ($v = Setting::get('address')) <li>{{ $v }}</li> @endif
-            </ul>
-        </div>
-        <div class="text-sm">
-            <p class="font-semibold text-white">Business hours</p>
-            <p class="mt-2 whitespace-pre-line">{{ Setting::get('business_hours') }}</p>
+@php
+    $footerLinks = [];
+    for ($i = 1; $i <= 4; $i++) {
+        $label = Setting::get("footer_link_{$i}_label");
+        $url = Setting::get("footer_link_{$i}_url");
+        if ($label && $url) {
+            $footerLinks[] = ['label' => $label, 'url' => $url];
+        }
+    }
+    $socialLinks = [
+        'Facebook' => Setting::get('footer_facebook_url'),
+        'Instagram' => Setting::get('footer_instagram_url'),
+        'TikTok' => Setting::get('footer_tiktok_url'),
+        'YouTube' => Setting::get('footer_youtube_url'),
+    ];
+@endphp
+
+<footer class="mt-20 bg-slate-950 text-slate-300">
+    <div class="mx-auto max-w-7xl px-5 py-14 md:px-8">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="lg:col-span-1">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-xl font-extrabold tracking-tight text-white">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-black">E</span>
+                    {{ $company }}
+                </a>
+                @if (Setting::get('footer_tagline'))
+                    <p class="mt-4 text-sm font-semibold text-blue-300">{{ Setting::get('footer_tagline') }}</p>
+                @endif
+                <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">{{ Setting::get('footer_about', Setting::get('default_seo_description')) }}</p>
+                <div class="mt-5 flex flex-wrap gap-3 text-sm">
+                    @foreach ($socialLinks as $network => $url)
+                        @if ($url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-700 px-3 py-1.5 text-slate-300 transition hover:border-blue-400 hover:text-white">{{ $network }}</a>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-white">{{ Setting::get('footer_services_heading', 'Our Services') }}</h2>
+                <ul class="mt-5 space-y-3 text-sm">
+                    <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Phone Repair</a></li>
+                    <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Microsoldering</a></li>
+                    <li><a href="{{ route('services.index') }}" class="transition hover:text-white">Microsoldering Training</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-white">{{ Setting::get('footer_company_heading', 'Explore') }}</h2>
+                <ul class="mt-5 space-y-3 text-sm">
+                    @if (count($footerLinks))
+                        @foreach ($footerLinks as $link)
+                            <li><a href="{{ $link['url'] }}" class="transition hover:text-white">{{ $link['label'] }}</a></li>
+                        @endforeach
+                    @else
+                        <li><a href="{{ route('home') }}" class="transition hover:text-white">Home</a></li>
+                        <li><a href="{{ route('faqs.index') }}" class="transition hover:text-white">FAQs</a></li>
+                        <li><a href="{{ route('contact.create') }}" class="transition hover:text-white">Contact Us</a></li>
+                    @endif
+                </ul>
+            </div>
+
+            <div class="text-sm">
+                <h2 class="font-bold uppercase tracking-wider text-white">{{ Setting::get('footer_contact_heading', 'Get in touch') }}</h2>
+                <ul class="mt-5 space-y-3 text-slate-400">
+                    @if ($v = Setting::get('phone'))
+                        <li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $v) }}" class="transition hover:text-white">{{ $v }}</a></li>
+                    @endif
+                    @if ($v = Setting::get('email'))
+                        <li><a href="mailto:{{ $v }}" class="transition hover:text-white">{{ $v }}</a></li>
+                    @endif
+                    @if ($v = Setting::get('address'))
+                        <li class="whitespace-pre-line">{{ $v }}</li>
+                    @endif
+                    @if ($v = Setting::get('business_hours'))
+                        <li class="whitespace-pre-line pt-2 text-slate-500">{{ $v }}</li>
+                    @endif
+                </ul>
+                @if ($whatsapp)
+                    <a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex rounded-full bg-blue-600 px-4 py-2.5 font-semibold text-white transition hover:bg-blue-500">Chat with us</a>
+                @endif
+            </div>
         </div>
     </div>
-    <div class="border-t border-slate-800 py-4 text-center text-xs">&copy; {{ now()->year }} {{ $company }}. All rights reserved.</div>
+    <div class="border-t border-slate-800">
+        <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between md:px-8">
+            <p>&copy; {{ now()->year }} {{ Setting::get('footer_copyright_text', $company.'. All rights reserved.') }}</p>
+            <p>Phone Repair <span class="px-1 text-slate-700">·</span> Microsoldering <span class="px-1 text-slate-700">·</span> Training</p>
+        </div>
+    </div>
 </footer>
 
 @if ($whatsapp)
