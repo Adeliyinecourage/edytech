@@ -1,4 +1,4 @@
-@extends('layouts.public', ['pageTitle' => $page['title'].' | '.\\App\\Models\\Setting::get('company_name', 'EdyTech')])
+@extends('layouts.public', ['pageTitle' => $page['title'].' | '.\App\Models\Setting::get('company_name', 'EdyTech')])
 
 @section('content')
 <section class="bg-slate-950 px-5 py-16 text-white md:py-20">
