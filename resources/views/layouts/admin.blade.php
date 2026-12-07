@@ -15,6 +15,7 @@
         ['Services', 'admin.services.index', 'view services', 'admin.services.*'],
         ['FAQs', 'admin.faqs.index', 'view faqs', 'admin.faqs.*'],
         ['Bookings & Enquiries', 'admin.bookings.index', 'view bookings', 'admin.bookings.*'],
+        ['Website Settings', 'admin.settings.edit', 'manage settings', 'admin.settings.*'],
     ];
 @endphp
 

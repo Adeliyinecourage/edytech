@@ -8,6 +8,7 @@ use App\Models\Booking;
 use App\Models\BookingNote;
 use App\Models\User;
 use App\Services\BookingService;
+use App\Services\Notifier;
 use App\Support\Activity;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -54,7 +55,7 @@ class BookingController extends Controller
         ]);
     }
 
-    public function updateStatus(Request $request, Booking $booking, BookingService $service)
+    public function updateStatus(Request $request, Booking $booking, BookingService $service, Notifier $notifier)
     {
         $this->authorizeAssignedOrManager($request, $booking);
 
@@ -67,7 +68,11 @@ class BookingController extends Controller
         $from = $booking->status;
         $service->changeStatus($booking, $to, $request->user()->id, $data['note'] ?? null);
 
-        Activity::log('booking.status_changed', $booking, ['from' => $from->value, 'to' => $to->value]);
+        // Only email the customer when the status really changed.
+        if ($from !== $to) {
+            Activity::log('booking.status_changed', $booking, ['from' => $from->value, 'to' => $to->value]);
+            $notifier->bookingStatusChanged($booking->fresh(), $to);
+        }
 
         return back()->with('status', 'Status updated.');
     }

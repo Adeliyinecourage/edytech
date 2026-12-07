@@ -57,7 +57,8 @@ Tests: `php artisan test` (uses in-memory SQLite by default in Laravel's `phpuni
 | Admin auth (rate limited, deactivated users blocked, session regeneration) | Done |
 | Roles & granular permissions (6 roles from SRS 13.1, Super Admin bypass) | Done |
 | Audit log (`activity_logs`) for logins, service/FAQ edits, booking changes | Done |
-| Website settings (company info, hero text, WhatsApp) with cached lookup | Model + seed; **no admin screen yet** |
+| Website settings screen (company, contact, WhatsApp, hero text, default SEO, notification address) | Done (`manage settings` permission; logo/favicon upload not yet) |
+| Email notifications (queued): booking confirmation, staff alerts, status updates | Done, see "Email and queues" below |
 | Services: categories, public list/detail, admin CRUD, publish permission, soft delete | Done (category CRUD and image uploads not yet) |
 | FAQs: categories, public accordion + search, admin CRUD | Done |
 | Booking intake: validation, honeypot, throttle, `EDY-YYYY-NNNNN` reference, status history | Done |
@@ -66,6 +67,29 @@ Tests: `php artisan test` (uses in-memory SQLite by default in Laravel's `phpuni
 | Contact form storing messages | Public done; **no admin inbox yet** |
 | Testimonials (approval gate) | Model + homepage display; no admin screen yet |
 | Dashboard with live counts | Done (no charts yet) |
+
+## Email and queues
+
+Mails are queued (`ShouldQueue`), so a slow mail server never delays a page. Which mails are sent:
+
+| Event | Recipient |
+|---|---|
+| New booking | Customer (only if they gave an email) and staff alert address |
+| Status becomes Appointment Scheduled, Awaiting Device or Cancelled | Customer |
+| Contact form message | Staff alert address (reply-to is the sender) |
+
+The staff address is **Settings > Notifications > Staff alert email**, falling back to the public email.
+Mail failures are logged and never block a booking or show the visitor an error.
+
+For local development, in `.env`:
+
+```
+MAIL_MAILER=log          # emails are written to storage/logs/laravel.log
+QUEUE_CONNECTION=sync    # send immediately, no worker needed
+```
+
+For production use real SMTP or a transactional provider (`MAIL_*`), `QUEUE_CONNECTION=database` or
+`redis`, and keep a worker running under Supervisor: `php artisan queue:work --tries=3`.
 
 ## Design decisions worth knowing
 
@@ -87,10 +111,9 @@ Tests: `php artisan test` (uses in-memory SQLite by default in Laravel's `phpuni
 
 ## Not built yet (next slices)
 
-1. Settings admin screen, homepage/section management, About, team, pages, navigation
-2. Media library, image uploads (services, cases), private booking attachments
-3. Email notifications (queued): booking confirmation, admin alerts, status updates
-4. Repair cases portfolio, blog, testimonials admin, contact inbox, customers screen
+1. Homepage/section management, About, team, pages, navigation
+2. Media library, image uploads (services, cases, logo), private booking attachments
+3. Repair cases portfolio, blog, testimonials admin, contact inbox, customers screen
 5. Training/courses (information + enquiries; LMS is a later phase)
 6. SEO: sitemap, robots, structured data, redirects
 7. Repair Management System integration (needs access to that app's schema or API)

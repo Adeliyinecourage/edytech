@@ -59,6 +59,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('faqs/{faq}', [Admin\FaqController::class, 'update'])->middleware('can:edit faqs')->name('faqs.update');
         Route::delete('faqs/{faq}', [Admin\FaqController::class, 'destroy'])->middleware('can:delete faqs')->name('faqs.destroy');
 
+        // Website settings
+        Route::get('settings', [Admin\SettingsController::class, 'edit'])->middleware('can:manage settings')->name('settings.edit');
+        Route::put('settings', [Admin\SettingsController::class, 'update'])->middleware('can:manage settings')->name('settings.update');
+
         // Bookings
         Route::get('bookings', [Admin\BookingController::class, 'index'])->middleware('can:view bookings')->name('bookings.index');
         Route::get('bookings/{booking}', [Admin\BookingController::class, 'show'])->middleware('can:view bookings')->name('bookings.show');

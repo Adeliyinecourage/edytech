@@ -7,6 +7,7 @@ use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
 use App\Models\Service;
 use App\Services\BookingService;
+use App\Services\Notifier;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -19,9 +20,10 @@ class BookingController extends Controller
         ]);
     }
 
-    public function store(StoreBookingRequest $request, BookingService $bookings)
+    public function store(StoreBookingRequest $request, BookingService $bookings, Notifier $notifier)
     {
         $booking = $bookings->submit($request->validated());
+        $notifier->bookingSubmitted($booking);
 
         // Only the reference is kept in the session; no customer data is exposed
         // through a guessable URL.
