@@ -18,6 +18,10 @@ Route::get('/services/{slug}', [Site\ServiceController::class, 'show'])->name('s
 
 Route::get('/faqs', [Site\FaqController::class, 'index'])->name('faqs.index');
 
+Route::get('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'create'])->name('training.apply');
+Route::post('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'store'])->middleware('throttle:5,1')->name('training.apply.store');
+Route::get('/microsoldering-training/thank-you', [Site\TrainingApplicationController::class, 'thanks'])->name('training.apply.thanks');
+
 Route::get('/book-a-repair', [Site\BookingController::class, 'create'])->name('booking.create');
 Route::post('/book-a-repair', [Site\BookingController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -59,6 +63,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('faqs/{faq}/edit', [Admin\FaqController::class, 'edit'])->middleware('can:edit faqs')->name('faqs.edit');
         Route::put('faqs/{faq}', [Admin\FaqController::class, 'update'])->middleware('can:edit faqs')->name('faqs.update');
         Route::delete('faqs/{faq}', [Admin\FaqController::class, 'destroy'])->middleware('can:delete faqs')->name('faqs.destroy');
+
+        // Microsoldering training applications
+        Route::get('training-applications', [Admin\TrainingApplicationController::class, 'index'])->middleware('can:view training applications')->name('training-applications.index');
+        Route::get('training-applications/{trainingApplication}', [Admin\TrainingApplicationController::class, 'show'])->middleware('can:view training applications')->name('training-applications.show');
+        Route::put('training-applications/{trainingApplication}', [Admin\TrainingApplicationController::class, 'update'])->middleware('can:manage training applications')->name('training-applications.update');
 
         // Website settings
         Route::get('settings', [Admin\SettingsController::class, 'edit'])->middleware('can:manage settings')->name('settings.edit');
