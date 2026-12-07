@@ -38,8 +38,8 @@
         <div class="relative mx-auto w-full max-w-xl">
             <div class="absolute -inset-5 rounded-[2rem] bg-blue-400/20 blur-3xl"></div>
             <div class="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-white/10 p-2 shadow-2xl shadow-slate-950/40">
-                @if (Setting::get('workshop_image'))
-                    <img src="{{ asset('storage/'.Setting::get('workshop_image')) }}" alt="EdyTech technician carrying out motherboard-level phone repair" class="h-[300px] w-full rounded-[1.25rem] object-cover sm:h-[390px]">
+                @if (Setting::get('homepage_hero_image'))
+                    <img src="{{ asset('storage/'.Setting::get('homepage_hero_image')) }}" alt="EdyTech smartphone repair and microsoldering" class="h-[300px] w-full rounded-[1.25rem] object-cover sm:h-[390px]">
                 @else
                     <div class="flex h-[300px] flex-col justify-between rounded-[1.25rem] bg-[radial-gradient(circle_at_70%_30%,rgba(96,165,250,.35),transparent_35%),linear-gradient(145deg,#132d4d,#071426)] p-7 sm:h-[390px] sm:p-9">
                         <div class="flex items-center justify-between">
