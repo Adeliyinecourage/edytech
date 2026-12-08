@@ -30,7 +30,7 @@ class LegalAndConsentTest extends TestCase
 
     public function test_legal_pages_load_with_starter_text_before_anything_is_saved(): void
     {
-        $this->get(route('legal.show', 'privacy'))->assertOk()->assertSee('Privacy Policy')->assertSee('respects your privacy');
+        $this->get(route('legal.show', 'privacy'))->assertOk()->assertSee('Privacy Policy')->assertSee('respects your privacy')->assertDontSee('[Add date]')->assertDontSee('{{', false);
         $this->get(route('legal.show', 'terms'))->assertOk()->assertSee('Terms');
         $this->get(route('legal.show', 'cookies'))->assertOk()->assertSee('Cookie Policy');
     }
@@ -101,6 +101,39 @@ class LegalAndConsentTest extends TestCase
         $response->assertDontSee("<script>alert('xss')</script>", false);
         $response->assertDontSee('<img src=x', false);
         $response->assertSee('&lt;script&gt;', false);
+    }
+
+    public function test_markdown_renders_headings_lists_and_keeps_line_breaks(): void
+    {
+        Setting::put('legal_terms_content', "## Our promise\n\n- first item\n- second item\n\nline one\nline two and enough words.", 'legal');
+
+        $this->get(route('legal.show', 'terms'))->assertOk()
+            ->assertSee('<h2>Our promise</h2>', false)
+            ->assertSee('<li>first item</li>', false)
+            ->assertSee("line one<br />\nline two", false);
+    }
+
+    public function test_tokens_are_filled_and_dangerous_links_are_not_rendered(): void
+    {
+        Setting::put('company_name', 'Acme Fix', 'company');
+        Setting::put('email', 'hello@acme.test', 'contact');
+        Setting::put('legal_privacy_content', "{{company}} policy.\n\n{{contact_details}}\n\n[bad](javascript:alert(1)) and more words here.", 'legal');
+
+        $response = $this->get(route('legal.show', 'privacy'))->assertOk();
+
+        $response->assertSee('Acme Fix policy.')->assertSee('Email: hello@acme.test');
+        $response->assertDontSee('javascript:alert', false);
+    }
+
+    public function test_admin_sees_which_pages_are_still_starter_text(): void
+    {
+        $admin = $this->staff('Administrator');
+        Setting::put('legal_privacy_content', str_repeat('Reviewed text. ', 10), 'legal');
+
+        $this->actingAs($admin)->get(route('admin.legal-pages.index'))
+            ->assertOk()
+            ->assertSee('Edited by your team')
+            ->assertSee('Starter text');
     }
 
     public function test_cookie_consent_is_wired_on_public_pages_only(): void

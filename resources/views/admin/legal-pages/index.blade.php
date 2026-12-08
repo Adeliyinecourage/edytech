@@ -14,6 +14,11 @@
             </div>
             <h2 class="mt-4 font-semibold text-slate-900">{{ $page['title'] }}</h2>
             <p class="mt-1 text-xs leading-5 text-slate-500">Public page: /{{ $slug === 'privacy' ? 'privacy-policy' : ($slug === 'terms' ? 'terms-and-conditions' : 'cookie-policy') }}</p>
+            @if ($page['reviewed'])
+                <p class="mt-3 inline-block rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Edited by your team{{ $page['updated_at'] ? ' · '.\Illuminate\Support\Carbon::parse($page['updated_at'])->format('j M Y') : '' }}</p>
+            @else
+                <p class="mt-3 inline-block rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Starter text – needs review</p>
+            @endif
             <div class="mt-5 flex items-center justify-between">
                 <a href="{{ route('legal.show', $slug) }}" target="_blank" class="text-xs font-semibold text-slate-500 hover:text-blue-700">View page ↗</a>
                 <a href="{{ route('admin.legal-pages.edit', $slug) }}" class="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700">Edit page</a>

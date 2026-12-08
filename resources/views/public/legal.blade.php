@@ -10,7 +10,7 @@
 </section>
 <section class="px-5 py-12 md:py-16">
     <article class="mx-auto max-w-4xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-        <div class="whitespace-pre-line break-words text-sm leading-8 text-slate-700 md:text-base">{{ $content }}</div>
+        <div class="legal-content">{!! $body !!}</div>
     </article>
 </section>
 @endsection
