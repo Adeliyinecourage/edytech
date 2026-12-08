@@ -209,9 +209,6 @@
                     <p class="mt-4 text-sm font-semibold text-blue-300">{{ Setting::get('footer_tagline') }}</p>
                 @endif
                 <p class="mt-3 max-w-sm text-sm leading-7 text-slate-400">{{ Setting::get('footer_about', Setting::get('default_seo_description')) }}</p>
-                @if (Setting::get('footer_signature'))
-                    <img src="{{ asset('storage/'.Setting::get('footer_signature')) }}" alt="{{ $company }} signature" class="mt-5 block h-8 w-36 object-contain object-left">
-                @endif
                 <div class="mt-5 flex flex-wrap gap-3 text-sm">
                     @foreach ($socialLinks as $network => $url)
                         @if ($url)
@@ -280,6 +277,13 @@
                 @endif
             </div>
         </div>
+        @if (Setting::get('footer_signature'))
+            <div class="mt-12 flex justify-center border-t border-slate-800/80 pt-8">
+                <img src="{{ asset('storage/'.Setting::get('footer_signature')) }}"
+                     alt="{{ $company }} signature"
+                     class="block h-auto max-h-24 w-full max-w-xs object-contain object-center md:max-h-28 md:max-w-sm">
+            </div>
+        @endif
     </div>
     <div class="border-t border-slate-800">
         <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between md:px-8">
