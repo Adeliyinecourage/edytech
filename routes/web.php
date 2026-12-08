@@ -22,6 +22,10 @@ Route::get('/privacy-policy', fn () => redirect()->route('legal.show', 'privacy'
 Route::get('/terms-and-conditions', fn () => redirect()->route('legal.show', 'terms'));
 Route::get('/cookie-policy', fn () => redirect()->route('legal.show', 'cookies'));
 
+// Search engine files. NOTE: delete public/robots.txt (Laravel ships one) so this route is used.
+Route::get('/sitemap.xml', Site\SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', Site\RobotsController::class)->name('robots');
+
 Route::get('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'create'])->name('training.apply');
 Route::post('/microsoldering-training/apply', [Site\TrainingApplicationController::class, 'store'])->middleware('throttle:5,1')->name('training.apply.store');
 Route::get('/microsoldering-training/thank-you', [Site\TrainingApplicationController::class, 'thanks'])->name('training.apply.thanks');

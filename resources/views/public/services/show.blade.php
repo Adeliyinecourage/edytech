@@ -3,6 +3,15 @@
     'pageDescription' => $service->seo_description ?: $service->short_description,
 ])
 
+@push('structured-data')
+    @include('partials.json-ld', ['data' => \App\Support\StructuredData::service($service)])
+    @include('partials.json-ld', ['data' => \App\Support\StructuredData::breadcrumbs([
+        ['Home', route('home')],
+        ['Services', route('services.index')],
+        [$service->title, route('services.show', $service->slug)],
+    ])])
+@endpush
+
 @section('content')
 <article class="mx-auto max-w-5xl px-4 py-12">
     <nav class="text-sm text-slate-500" aria-label="Breadcrumb">

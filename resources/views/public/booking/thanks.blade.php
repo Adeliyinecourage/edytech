@@ -1,4 +1,4 @@
-@extends('layouts.public', ['pageTitle' => 'Request received'])
+@extends('layouts.public', ['pageTitle' => 'Request received', 'noindex' => true])
 
 @section('content')
 @php $waUrl = \App\Models\Setting::whatsappUrl("Hello, my repair booking reference is {$reference}."); @endphp

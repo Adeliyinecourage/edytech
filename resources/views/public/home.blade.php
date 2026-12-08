@@ -1,5 +1,9 @@
 @extends('layouts.public')
 
+@push('structured-data')
+    @include('partials.json-ld', ['data' => \App\Support\StructuredData::organization()])
+@endpush
+
 @section('content')
 @php use App\Models\Setting; @endphp
 

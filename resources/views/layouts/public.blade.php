@@ -22,6 +22,10 @@
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
+    @if (! empty($noindex))
+        <meta name="robots" content="noindex, nofollow">
+    @endif
+    @stack('structured-data')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.css">
     <style>

@@ -1,4 +1,4 @@
-@extends('layouts.public', ['pageTitle' => 'Application received | EdyTech'])
+@extends('layouts.public', ['pageTitle' => 'Application received | EdyTech', 'noindex' => true])
 
 @section('content')
 <section class="mx-auto max-w-2xl px-5 py-24 text-center">

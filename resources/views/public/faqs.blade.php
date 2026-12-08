@@ -1,5 +1,11 @@
 @extends('layouts.public', ['pageTitle' => 'Frequently Asked Questions'])
 
+@push('structured-data')
+    @if ($faqSchema = \App\Support\StructuredData::faqPage($categories->flatMap->faqs))
+        @include('partials.json-ld', ['data' => $faqSchema])
+    @endif
+@endpush
+
 @section('content')
 <div class="mx-auto max-w-3xl px-4 py-12" x-data="{ open: null, q: '' }">
     <h1 class="text-3xl font-bold">Frequently Asked Questions</h1>
