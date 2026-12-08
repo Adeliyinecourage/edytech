@@ -44,6 +44,16 @@ class SettingsController extends Controller
         $groupOf = SettingsSchema::groupOf();
         $changed = [];
 
+        // Allow the owner to remove the optional footer signature without uploading a replacement.
+        if ($request->boolean('remove_footer_signature')) {
+            $oldSignature = Setting::get('footer_signature');
+            if ($oldSignature) {
+                Storage::disk('public')->delete($oldSignature);
+                Setting::put('footer_signature', '', 'branding');
+                $changed[] = 'footer_signature';
+            }
+        }
+
         foreach ($uploads as $key => $file) {
             if (! $file) {
                 continue;
