@@ -19,6 +19,12 @@
                                 <span class="mt-3 flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3"><img src="{{ asset('storage/'.$values[$key]) }}" alt="{{ $field['label'] }} preview" class="max-h-16 max-w-48 rounded-lg border border-slate-200 bg-white object-contain p-2"><span class="text-xs font-medium text-slate-500">Current file</span></span>
                             @endif
                             <input type="file" name="{{ $key }}" accept="{{ $key === 'favicon' ? '.png,.ico,image/png' : 'image/png,image/jpeg,image/webp' }}" class="{{ $input }} font-normal">
+                            @if ($key === 'footer_signature' && !empty($values[$key]))
+                                <span class="mt-3 flex items-center gap-2 text-xs font-medium text-red-700">
+                                    <input type="checkbox" name="remove_footer_signature" value="1" class="rounded border-slate-300 text-red-600 focus:ring-red-500">
+                                    Remove current footer signature
+                                </span>
+                            @endif
                         @else
                             <input type="{{ $field['type'] }}" name="{{ $key }}" value="{{ old($key, $values[$key]) }}" class="{{ $input }} font-normal">
                         @endif
