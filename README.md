@@ -34,7 +34,8 @@ php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvid
 # 5. Configure .env (DB_*, APP_URL, MAIL_*), then:
 php artisan key:generate
 php artisan migrate
-php artisan storage:link   # makes uploaded logos and service images publicly reachable
+# makes uploaded logos and service images publicly reachable
+php artisan storage:link
 
 # 6. Seed roles, permissions, starter content, and your first Super Administrator
 ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-one' php artisan db:seed
@@ -44,7 +45,9 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='choose-a-strong-one' php artisan db:
 php artisan db:seed --class=EdyTechLaunchContentSeeder
 
 # 7. Run
-npm run dev          # or: npm run build
+# use one of these two (do not paste the comment after the command)
+npm run dev
+# npm run build
 php artisan serve
 ```
 
