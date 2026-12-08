@@ -19,6 +19,11 @@ class User extends Authenticatable
         'is_active',
     ];
 
+    /** Mirror the database default so a freshly created model is active too. */
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     protected $hidden = [
         'password',
         'remember_token',
