@@ -26,7 +26,7 @@ cd ../edytech-skeleton
 
 # 3. Dependencies
 composer require spatie/laravel-permission
-npm install alpinejs
+npm install alpinejs vanilla-cookieconsent
 
 # 4. Publish the permissions package migration (creates roles/permissions tables)
 php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"

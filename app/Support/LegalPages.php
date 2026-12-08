@@ -50,6 +50,9 @@ class LegalPages
         $text = strtr(self::content($slug), [
             '{{company}}' => (string) Setting::get('company_name', 'EdyTech'),
             '{{contact_details}}' => self::contactDetails(),
+            '{{optional_cookies}}' => Consent::analyticsId()
+                ? 'This website uses **Google Analytics** (a service of Google) to count visits and see which pages are used. It sets cookies beginning `_ga`, which expire after up to two years, and sends usage data to Google. It is **off unless you accept it**, and your IP address is anonymised.'
+                : 'Analytics and marketing cookies are **off unless you accept them**. At the moment this website does not run any analytics or marketing tools. If that changes, we will update this page and ask for your consent first.',
             '{{updated}}' => self::updatedAt($slug)->format('j F Y'),
         ]);
 
@@ -171,11 +174,11 @@ These are needed for the website to work and cannot be switched off:
 
 ## Optional cookies
 
-Analytics and marketing cookies are **off unless you accept them**. At the moment this website does not run any analytics or marketing tools. If that changes, we will update this page and ask for your consent first.
+{{optional_cookies}}
 
 ## Managing your choice
 
-You can change your mind at any time using **Cookie Preferences** in the footer of any page. You can also delete cookies in your browser settings, which will reset your choice.
+If optional cookies are in use, you can change your mind at any time using **Cookie Preferences** in the footer of any page. You can also delete cookies in your browser settings, which will reset your choice.
 
 ## Contact us
 

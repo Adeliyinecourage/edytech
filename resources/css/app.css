@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'vanilla-cookieconsent/dist/cookieconsent.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -22,3 +23,15 @@
 .legal-content a { color: #1d4ed8; text-decoration: underline; }
 .legal-content strong { color: #0f172a; }
 .legal-content code { background: #f1f5f9; border-radius: .25rem; padding: .1rem .35rem; font-size: .9em; }
+
+/* Cookie consent theme */
+:root {
+    --cc-btn-primary-bg: #2563eb;
+    --cc-btn-primary-hover-bg: #1d4ed8;
+    --cc-btn-primary-color: #ffffff;
+    --cc-btn-primary-border-color: #2563eb;
+    --cc-btn-primary-hover-border-color: #1d4ed8;
+    --cc-modal-border-radius: 1.25rem;
+    --cc-btn-border-radius: 999px;
+    --cc-font-family: inherit;
+}

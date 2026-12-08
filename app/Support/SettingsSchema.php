@@ -79,6 +79,12 @@ class SettingsSchema
                     'default_seo_description' => ['label' => 'Default meta description', 'type' => 'textarea', 'rules' => ['nullable', 'string', 'max:320']],
                 ],
             ],
+            'analytics' => [
+                'title' => 'Analytics',
+                'fields' => [
+                    'analytics_measurement_id' => ['label' => 'Google Analytics 4 measurement ID (e.g. G-ABC123XYZ). Leave empty for no tracking.', 'type' => 'text', 'rules' => ['nullable', 'regex:/^G-[A-Z0-9]{4,15}$/']],
+                ],
+            ],
             'footer' => [
                 'title' => 'Website Footer',
                 'fields' => [

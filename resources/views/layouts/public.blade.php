@@ -26,20 +26,13 @@
         <meta name="robots" content="noindex, nofollow">
     @endif
     @stack('structured-data')
+    @php $analyticsId = \App\Support\Consent::analyticsId(); @endphp
+    @if ($analyticsId)
+        <script>
+            window.edyConsent = @json(['analyticsId' => $analyticsId, 'company' => $company, 'privacyUrl' => route('legal.show', 'privacy'), 'termsUrl' => route('legal.show', 'terms'), 'cookiesUrl' => route('legal.show', 'cookies')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        </script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.css">
-    <style>
-        :root {
-            --cc-btn-primary-bg: #2563eb;
-            --cc-btn-primary-hover-bg: #1d4ed8;
-            --cc-btn-primary-color: #ffffff;
-            --cc-btn-primary-border-color: #2563eb;
-            --cc-btn-primary-hover-border-color: #1d4ed8;
-            --cc-modal-border-radius: 1.25rem;
-            --cc-btn-border-radius: 999px;
-            --cc-font-family: inherit;
-        }
-    </style>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl"
@@ -292,7 +285,9 @@
                 <a href="{{ route('legal.show', 'privacy') }}" class="transition hover:text-white">Privacy</a>
                 <a href="{{ route('legal.show', 'terms') }}" class="transition hover:text-white">Terms</a>
                 <a href="{{ route('legal.show', 'cookies') }}" class="transition hover:text-white">Cookie Policy</a>
+                @if ($analyticsId)
                 <button type="button" data-cc="show-preferencesModal" class="font-semibold text-blue-300 transition hover:text-white">Cookie Preferences</button>
+                @endif
             </div>
             <p>Phone Repair <span class="px-1 text-slate-700">·</span> Microsoldering <span class="px-1 text-slate-700">·</span> Training</p>
         </div>
@@ -306,96 +301,5 @@
     </a>
 @endif
 
-<script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.0.1/dist/cookieconsent.umd.js"></script>
-<script>
-    CookieConsent.run({
-        mode: 'opt-in',
-        revision: 1,
-        cookie: {
-            name: 'edytech_cookie_consent',
-            expiresAfterDays: 180,
-            sameSite: 'Lax',
-            path: '/'
-        },
-        guiOptions: {
-            consentModal: {
-                layout: 'box wide',
-                position: 'bottom left',
-                equalWeightButtons: false,
-                flipButtons: true
-            },
-            preferencesModal: {
-                layout: 'box',
-                position: 'right',
-                equalWeightButtons: false,
-                flipButtons: true
-            }
-        },
-        categories: {
-            necessary: {
-                enabled: true,
-                readOnly: true
-            },
-            analytics: {
-                autoClear: {
-                    cookies: [
-                        { name: /^_ga/ },
-                        { name: '_gid' },
-                        { name: /^_cl/ }
-                    ]
-                }
-            },
-            marketing: {}
-        },
-        language: {
-            default: 'en',
-            translations: {
-                en: {
-                    consentModal: {
-                        title: 'Your privacy matters',
-                        description: 'EdyTech uses essential cookies to keep this website secure and working. With your permission, we may also use optional analytics and marketing cookies to improve our services. You can change your choices at any time. <a href="{{ route('legal.show', 'cookies') }}" class="cc__link">Read our Cookie Policy</a>.',
-                        acceptAllBtn: 'Accept all',
-                        acceptNecessaryBtn: 'Reject optional',
-                        showPreferencesBtn: 'Manage preferences',
-                        footer: '<a href="{{ route('legal.show', 'privacy') }}">Privacy Policy</a> · <a href="{{ route('legal.show', 'terms') }}">Terms &amp; Conditions</a>'
-                    },
-                    preferencesModal: {
-                        title: 'Cookie preferences',
-                        acceptAllBtn: 'Accept all',
-                        acceptNecessaryBtn: 'Reject optional',
-                        savePreferencesBtn: 'Save my choices',
-                        closeIconLabel: 'Close preferences',
-                        serviceCounterLabel: 'Service|Services',
-                        sections: [
-                            {
-                                title: 'How we use cookies',
-                                description: 'Cookies are small files stored on your device. Some are required for the website to function, while optional cookies help us understand website usage or support marketing. Optional categories stay disabled unless you choose to enable them.'
-                            },
-                            {
-                                title: 'Strictly necessary',
-                                description: 'These cookies support essential features such as security, session management and remembering your privacy choices. They cannot be switched off.',
-                                linkedCategory: 'necessary'
-                            },
-                            {
-                                title: 'Analytics',
-                                description: 'Analytics cookies help us understand how visitors use the website so we can improve its performance and content. They are only activated if you give consent.',
-                                linkedCategory: 'analytics'
-                            },
-                            {
-                                title: 'Marketing',
-                                description: 'Marketing cookies may be used by advertising or campaign tools to measure campaigns and provide more relevant communications. They are only activated if you give consent.',
-                                linkedCategory: 'marketing'
-                            },
-                            {
-                                title: 'More information',
-                                description: 'For details about the information we collect and how to contact EdyTech, please read our <a class="cc__link" href="{{ route('legal.show', 'privacy') }}">Privacy Policy</a> and <a class="cc__link" href="{{ route('legal.show', 'cookies') }}">Cookie Policy</a>.'
-                            }
-                        ]
-                    }
-                }
-            }
-        }
-    });
-</script>
 </body>
 </html>

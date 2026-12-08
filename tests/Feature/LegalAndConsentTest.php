@@ -44,11 +44,17 @@ class LegalAndConsentTest extends TestCase
         $this->get('/cookie-policy')->assertRedirect(route('legal.show', 'cookies'));
     }
 
-    public function test_footer_links_to_legal_pages_and_cookie_preferences(): void
+    public function test_footer_links_to_legal_pages(): void
     {
-        $this->get(route('home'))
-            ->assertSee(route('legal.show', 'cookies'), false)
-            ->assertSee('data-cc="show-preferencesModal"', false);
+        $this->get(route('home'))->assertSee(route('legal.show', 'cookies'), false);
+    }
+
+    public function test_preferences_button_only_appears_when_analytics_is_configured(): void
+    {
+        $this->get(route('home'))->assertDontSee('data-cc="show-preferencesModal"', false);
+
+        Setting::put('analytics_measurement_id', 'G-ABC123XYZ', 'analytics');
+        $this->get(route('home'))->assertSee('data-cc="show-preferencesModal"', false);
     }
 
     public function test_only_roles_with_the_permission_can_edit_legal_pages(): void
@@ -136,15 +142,31 @@ class LegalAndConsentTest extends TestCase
             ->assertSee('Starter text');
     }
 
-    public function test_cookie_consent_is_wired_on_public_pages_only(): void
+    public function test_consent_config_is_present_only_when_analytics_is_configured_and_never_in_admin(): void
     {
-        $this->get(route('home'))
-            ->assertSee('CookieConsent.run', false)
-            ->assertSee("mode: 'opt-in'", false)
-            ->assertSee('edytech_cookie_consent', false);
+        $this->get(route('home'))->assertDontSee('edyConsent', false);
+
+        Setting::put('analytics_measurement_id', 'G-ABC123XYZ', 'analytics');
+        $this->get(route('home'))->assertSee('window.edyConsent', false)->assertSee('G-ABC123XYZ', false);
+        // Google's script is added by JS after consent, never written into the HTML.
+        $this->get(route('home'))->assertDontSee('googletagmanager.com', false);
 
         $this->actingAs($this->staff('Administrator'))->get(route('admin.dashboard'))
-            ->assertDontSee('CookieConsent.run', false);
+            ->assertDontSee('window.edyConsent', false);
+    }
+
+    public function test_an_invalid_measurement_id_is_ignored(): void
+    {
+        Setting::put('analytics_measurement_id', '<script>x</script>', 'analytics');
+        $this->get(route('home'))->assertDontSee('edyConsent', false);
+    }
+
+    public function test_cookie_policy_describes_analytics_only_when_it_is_on(): void
+    {
+        $this->get(route('legal.show', 'cookies'))->assertSee('does not run any analytics');
+
+        Setting::put('analytics_measurement_id', 'G-ABC123XYZ', 'analytics');
+        $this->get(route('legal.show', 'cookies'))->assertSee('Google Analytics')->assertDontSee('does not run any analytics');
     }
 
     public function test_no_tracking_script_is_present_in_the_html_by_default(): void
